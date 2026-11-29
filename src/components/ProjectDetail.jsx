@@ -189,7 +189,8 @@ export default function ProjectDetail() {
               </p>
 
               {study && (
-                <>
+                <details key={project.id} className="project-notes">
+                  <summary>Design brief, materials and construction</summary>
                   <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', marginBottom: '0.55rem' }}>
                     Design Brief &amp; Site Context
                   </h3>
@@ -239,7 +240,7 @@ export default function ProjectDetail() {
                       </ul>
                     </div>
                   </div>
-                </>
+                </details>
               )}
             </div>
 

@@ -4,49 +4,22 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Calculator,
-  Phone,
   CheckCircle2,
   Clock,
-  ShieldCheck,
-  Layers,
-  ArrowUpRight,
-  Compass,
+  Phone,
 } from 'lucide-react';
 import { servicesData } from '../data/servicesData';
-import { SectionHead } from './HomeSections';
-import { useLanguage, serviceCategoryBn, serviceOptionBn } from '../context/LanguageContext';
+import { SectionHead, ServiceOptions } from './HomeSections';
+import { useLanguage, serviceCategoryBn } from '../context/LanguageContext';
 import SEO from './SEO';
 import './ServicesPage.css';
 
-const processWorkflow = [
-  {
-    step: '01',
-    title: 'Consultation & Site Survey',
-    bnTitle: 'আলোচনা ও সাইট সার্ভে',
-    desc: 'Laser measurements, structural assessment, and deep discovery of your lifestyle or business vision.',
-    bnDesc: 'সরাসরি সাইট ভিজিট করে নিখুঁত মাপ নেওয়া, কাঠামোগত অবস্থা যাচাই এবং আপনার চাহিদা ও বাজেট বুঝে নেওয়া।',
-  },
-  {
-    step: '02',
-    title: '2D & Photorealistic 3D',
-    bnTitle: '2D লেআউট ও ফটোরিয়েলিস্টিক 3D',
-    desc: 'Functional space zoning, CAD blueprints, and photorealistic 3D visualizations before anything is built.',
-    bnDesc: 'কাজ শুরুর আগেই কার্যকর 2D AutoCAD লেআউট ও বাস্তবসম্মত 3D ভিউয়ের মাধ্যমে চূড়ান্ত ডিজাইন দেখানো।',
-  },
-  {
-    step: '03',
-    title: 'Itemized BOQ Costing',
-    bnTitle: 'বিস্তারিত লিখিত BOQ বাজেট',
-    desc: 'Transparent Bill of Quantities with specified material brands, grades, and milestone timelines.',
-    bnDesc: 'প্রতিটি ম্যাটেরিয়ালের ব্র্যান্ড, গ্রেড ও কাজের সময়সীমাসহ স্পষ্ট লিখিত বাজেট (BOQ) প্রদান।',
-  },
-  {
-    step: '04',
-    title: 'Turnkey Handover & Warranty',
-    bnTitle: 'টার্নকি হস্তান্তর ও ওয়ারেন্টি',
-    desc: 'Daily engineer supervision, master craftsmanship, deep cleaning, and 1-year workmanship warranty.',
-    bnDesc: 'প্রতিদিন ইঞ্জিনিয়ারদের তত্ত্বাবধানে কাজ শেষ করে ক্লিনিং ও ১ বছরের সার্ভিস ওয়ারেন্টিসহ প্রজেক্ট বুঝিয়ে দেওয়া।',
-  },
+const serviceOptionCount = servicesData.reduce((count, category) => count + category.options.length, 0);
+const workflow = [
+  { title: 'Site survey', bn: 'সাইট জরিপ', detail: 'Measurements and project brief', bnDetail: 'মাপ ও কাজের চাহিদা' },
+  { title: 'Design', bn: 'নকশা', detail: '2D plans and 3D views', bnDetail: '২ডি প্ল্যান ও ৩ডি ভিউ' },
+  { title: 'Budget', bn: 'বাজেট', detail: 'Itemized materials and costs', bnDetail: 'উপকরণ ও খরচের তালিকা' },
+  { title: 'Handover', bn: 'হস্তান্তর', detail: 'Inspection and one-year warranty', bnDetail: 'পরিদর্শন ও এক বছরের ওয়ারেন্টি' },
 ];
 
 export default function ServicesPage() {
@@ -96,18 +69,11 @@ export default function ServicesPage() {
       {/* Disciplines Filter Bar */}
       <section className="sp-filter-section">
         <div className="container">
-          <div className="sp-metrics-row">
-            <span className="sp-metric-pill">
-              <Layers size={14} className="sp-gold-icon" /> 7 Core Disciplines
-            </span>
-            <span className="sp-metric-pill">
-              <Layers size={14} className="sp-gold-icon" /> 30+ Turnkey Specializations
-            </span>
-            <span className="sp-metric-pill">
-              <ShieldCheck size={14} className="sp-gold-icon" /> 100% In-House Supervision
-            </span>
-          </div>
-
+          <p className="sp-directory-facts">
+            <span>{isBn ? `${servicesData.length.toLocaleString('bn-BD')}টি বিভাগ` : `${servicesData.length} categories`}</span>
+            <span>{isBn ? `${serviceOptionCount.toLocaleString('bn-BD')}টি সেবা` : `${serviceOptionCount} services`}</span>
+            <span>{isBn ? 'নিজস্ব সাইট তদারকি' : 'In-house supervision'}</span>
+          </p>
           <div id="service-disciplines" className="sp-filter-bar" role="group" aria-label={isBn ? "সার্ভিস বাছাই করুন" : "Filter services"}>
             <button
               type="button"
@@ -115,7 +81,7 @@ export default function ServicesPage() {
               onClick={() => setActiveFilter('all')}
               aria-pressed={activeFilter === 'all'}
             >
-              {isBn ? 'সব সার্ভিস' : 'All Disciplines'}
+              {isBn ? 'সব সার্ভিস' : 'All services'}
             </button>
             {servicesData.map((s) => (
               <button
@@ -140,10 +106,9 @@ export default function ServicesPage() {
               {filteredServices.map((s, i) => {
                 const Icon = s.icon;
                 const timelineSpec = s.specs?.find((sp) => sp.label === 'Timeline')?.value;
-                const scopeSpec = s.specs?.find((sp) => sp.label === 'Scope' || sp.label === 'Compliance')?.value;
                 const catBn = serviceCategoryBn[s.slug];
                 const catTitle = isBn ? (catBn?.title || s.title) : s.title;
-                const catDesc = isBn ? (catBn?.shortDesc || s.tagline || s.description) : (s.tagline || s.description);
+                const catDesc = isBn ? (catBn?.shortDesc || s.tagline || s.description) : s.cardSummary;
 
                 return (
                   <motion.article
@@ -160,7 +125,6 @@ export default function ServicesPage() {
                     <Link to={`/services/${s.slug}`} className="sp-option-media" aria-label={catTitle}>
                       <img src={s.image} alt={catTitle} loading="lazy" decoding="async" />
                       <div className="sp-option-shade" />
-                      <span className="sp-option-num">{s.number}</span>
                       <div className="sp-option-icon">
                         <Icon size={20} strokeWidth={1.8} />
                       </div>
@@ -181,41 +145,7 @@ export default function ServicesPage() {
 
                       <p className="sp-option-tagline">{catDesc}</p>
 
-                      {/* Specs Row */}
-                      {scopeSpec && (
-                        <div className="sp-scope-row">
-                          <span className="sp-scope-label">Focus:</span>
-                          <span className="sp-scope-val">{scopeSpec}</span>
-                        </div>
-                      )}
-
-                      {/* Sub-services Interactive Chips */}
-                      <div className="sp-sub-chips-wrap">
-                        <span className="sp-chips-label">Key Specializations:</span>
-                        <div className="sp-sub-chips">
-                          {s.options.map((opt) => (
-                            <Link
-                              key={opt.slug}
-                              to={`/services/${opt.slug}`}
-                              className="sp-sub-chip"
-                              title={`Explore ${opt.title}`}
-                            >
-                              <span>{isBn ? (serviceOptionBn[opt.slug] || opt.title) : opt.title}</span>
-                              <ArrowUpRight size={12} className="sp-chip-arrow" />
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Card Footer */}
-                      <div className="sp-option-footer">
-                        <span className="sp-option-count">
-                          {s.options.length} {s.options.length === 1 ? 'Specialization' : 'Specializations'}
-                        </span>
-                        <Link to={`/services/${s.slug}`} className="sp-option-Action">
-                          {isBn ? 'বিস্তারিত দেখুন' : 'Explore Category'} <ArrowRight size={15} />
-                        </Link>
-                      </div>
+                      <ServiceOptions options={s.options} />
                     </div>
                   </motion.article>
                 );
@@ -230,46 +160,24 @@ export default function ServicesPage() {
         <div className="container">
           <div className="sp-spotlight-grid">
             <div className="sp-spotlight-content">
-              <span className="sp-spotlight-eyebrow">The Brown&apos;s Interior Standard</span>
-              <h2>{isBn ? 'কেন আলাদা মিস্ত্রির চেয়ে কমপ্লিট Turnkey সার্ভিস সেরা?' : 'Why Turnkey Delivery Beats Fragmented Contractors'}</h2>
-              <p>
-                {isBn
-                  ? 'আলাদা আর্কিটেক্ট, মিস্ত্রি, ইলেকট্রিশিয়ান ও পেইন্টার দিয়ে কাজ করালে প্রায়ই খরচ বেড়ে যায় এবং কাজের সমন্বয়হীনতা দেখা দেয়। Brown’s Interior-এ ডিজাইন থেকে হ্যান্ডওভার সবকিছু হয় নিজস্ব ইঞ্জিনিয়ারিং টিমের অধীনে।'
-                  : 'Managing separate architects, carpenters, electricians, and painters often leads to budget overruns, blame-shifting, and delayed deadlines. At Brown’s Interior, every phase is engineered and built in-house.'}
-              </p>
-
+              <h2>{isBn ? 'টার্নকি সেবায় যা পাবেন' : 'What turnkey delivery includes'}</h2>
               <div className="sp-spotlight-perks">
                 <div className="sp-perk-item">
                   <CheckCircle2 size={18} className="sp-perk-icon" />
                   <div>
-                    <strong>Single-Source Accountability</strong>
-                    <span>
-                      {isBn
-                        ? 'একজন নির্দিষ্ট প্রজেক্ট ম্যানেজার ও ইঞ্জিনিয়ার পুরো কাজ শুরু থেকে শেষ পর্যন্ত তদারকি করেন।'
-                        : 'One dedicated project manager and engineer handles the entire lifecycle.'}
-                    </span>
+                    <strong>{isBn ? 'শুরু থেকে হস্তান্তর পর্যন্ত একজন প্রজেক্ট ম্যানেজার' : 'One project manager from survey to handover'}</strong>
                   </div>
                 </div>
                 <div className="sp-perk-item">
                   <CheckCircle2 size={18} className="sp-perk-icon" />
                   <div>
-                    <strong>Transparent BOQ &amp; Cost Control</strong>
-                    <span>
-                      {isBn
-                        ? 'কাজের মাঝপথে কোনো লুকানো খরচ নেই। প্রতিটি বোর্ড, হার্ডওয়্যার ও লাইটের দাম আগেই লিখিত থাকে।'
-                        : 'No mid-project surprises. Every screw, board, and light fixture is itemized upfront.'}
-                    </span>
+                    <strong>{isBn ? 'কাজ শুরুর আগে উপকরণ ও খরচের লিখিত হিসাব' : 'An itemized materials budget before work starts'}</strong>
                   </div>
                 </div>
                 <div className="sp-perk-item">
                   <CheckCircle2 size={18} className="sp-perk-icon" />
                   <div>
-                    <strong>Permanent In-House Master Artisans</strong>
-                    <span>
-                      {isBn
-                        ? '১০+ বছরের অভিজ্ঞতা সম্পন্ন নিজস্ব কার্পেন্ট্রি, গ্লাস, ইলেকট্রিক্যাল ও পলিশ মিস্ত্রি দল।'
-                        : 'Dedicated carpentry, glazing, electrical, and polish craftsmen with 10+ years experience.'}
-                    </span>
+                    <strong>{isBn ? 'কাঠ, কাচ ও বৈদ্যুতিক কাজে নিজস্ব কারিগর' : 'In-house carpenters, glaziers and electricians'}</strong>
                   </div>
                 </div>
               </div>
@@ -289,14 +197,11 @@ export default function ServicesPage() {
                 <img
                   src="/portfolio/residential/living-marble-luxury-hall.webp"
                   alt="Turnkey Interior Execution by Brown's Interior"
-                  loading="lazy"
+                  loading="lazy" decoding="async"
                 />
                 <div className="sp-visual-badge">
-                  <Compass size={20} />
-                  <div>
-                    <strong>10+ Years Experience</strong>
-                    <span>250+ Successful Turnkey Projects</span>
-                  </div>
+                  <div><strong>{isBn ? '১০+ বছরের অভিজ্ঞতা' : '10+ years of experience'}</strong>
+                    <span>{isBn ? '২৫০+ সম্পন্ন প্রজেক্ট' : '250+ projects delivered'}</span></div>
                 </div>
               </div>
             </div>
@@ -304,48 +209,33 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* 4-Step Process Roadmap */}
       <section className="section cream sp-process-section">
         <div className="container">
-          <div className="sp-section-head">
-            <span className="sp-eyebrow">Structured Execution</span>
-            <h3>{isBn ? 'কীভাবে আপনার প্রজেক্ট সম্পন্ন হয়' : 'How Your Project Unfolds'}</h3>
-            <p>
-              {isBn
-                ? 'প্রথম দিন সাইট সার্ভে থেকে শুরু করে চূড়ান্ত চাবি হস্তান্তর পর্যন্ত প্রতিটি ধাপ।'
-                : 'From the initial laser site measurement to the final handover inspection.'}
-            </p>
-          </div>
-
-          <div className="sp-workflow-grid">
-            {processWorkflow.map((item) => (
-              <div key={item.step} className="sp-workflow-step clay">
-                <span className="sp-workflow-num">{item.step}</span>
-                <h4>{isBn ? item.bnTitle : item.title}</h4>
-                <p>{isBn ? item.bnDesc : item.desc}</p>
-              </div>
+          <SectionHead title={isBn ? 'কাজের' : 'Project'} script={isBn ? 'ধাপ' : 'roadmap'} />
+          <ol className="sp-roadmap">
+            {workflow.map((step, i) => (
+              <li key={step.title}>
+                <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{isBn ? step.bn : step.title}</h3>
+                <p>{isBn ? step.bnDetail : step.detail}</p>
+              </li>
             ))}
+          </ol>
+          <div className="center mt-3">
+            <Link to="/process" className="pill-btn outline">{isBn ? 'পুরো সময়সূচি' : 'Full project timeline'}</Link>
           </div>
         </div>
       </section>
 
-      {/* Bottom CTA Banner */}
       <section className="sp-banner">
         <div className="container sp-banner-inner">
-          <div>
-            <h2>{isBn ? 'আপনার ঘর বা অফিস সাজাতে প্রস্তুত?' : 'Ready to transform your space?'}</h2>
-            <p>
-              {isBn
-                ? 'ইঞ্জিনিয়ার আসলাম শেখ ও আমাদের আর্কিটেকচারাল টিমের সাথে পরামর্শ করুন।'
-                : 'Speak with Engr. Aslam Sheikh and our architectural team for a tailored proposal.'}
-            </p>
-          </div>
+          <h2>{isBn ? 'আপনার প্রজেক্ট নিয়ে কথা বলুন' : 'Discuss your project'}</h2>
           <div className="sp-banner-btns">
             <Link to="/cost-estimator" className="pill-btn outline" id="services-calc-cta">
-              <Calculator size={16} /> {isBn ? 'খরচ হিসাব করুন' : 'Estimate Cost'}
+              <Calculator size={16} /> {isBn ? 'খরচ হিসাব করুন' : 'Estimate cost'}
             </Link>
             <Link to="/contact" className="pill-btn" id="services-contact-cta">
-              <Phone size={16} /> {isBn ? 'ফ্রি পরামর্শ নিন' : 'Free Consultation'} <ArrowRight size={15} />
+              <Phone size={16} /> {isBn ? 'ফ্রি পরামর্শ নিন' : 'Free consultation'}
             </Link>
           </div>
         </div>

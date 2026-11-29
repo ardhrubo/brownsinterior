@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import {
   Clock, Calendar, ShieldCheck, Copy, Check,
   ChevronDown, ArrowUpRight, Award, CheckCircle2, Play, Calculator,
-  MessageSquare, ExternalLink, Bookmark, Layers
+  MessageSquare, ExternalLink, Bookmark
 } from 'lucide-react';
 import { FaWhatsapp, FaFacebookF, FaLinkedinIn } from 'react-icons/fa';
 import SEO from './SEO';
@@ -133,6 +133,8 @@ export default function BlogPost() {
     () =>
       blogPosts
         .filter((p) => p.slug !== rawPost?.slug)
+        .sort((a, b) => Number(b.category === rawPost?.category) - Number(a.category === rawPost?.category))
+        .slice(0, 3)
         .map((p) => (isBn && p.bn ? { ...p, ...p.bn } : p)),
     [rawPost, isBn]
   );
@@ -884,29 +886,12 @@ export default function BlogPost() {
               </a>
             </div>
 
-            {/* Mini Related Articles in Sidebar */}
             {others.length > 0 && (
               <div className="blog-sidebar-widget">
-                <div className="blog-sidebar-title">
-                  <Layers size={14} /> {isBn ? 'আরও আর্টিকেল' : 'More Articles'}
-                </div>
+                <div className="blog-sidebar-title">{isBn ? 'আরও পড়ুন' : 'Further reading'}</div>
                 <div className="blog-sidebar-related">
-                  {others.slice(0, 3).map((otherPost) => (
-                    <Link
-                      key={otherPost.slug}
-                      to={`/blog/${otherPost.slug}`}
-                      className="blog-mini-card"
-                    >
-                      <img
-                        src={otherPost.image}
-                        alt={otherPost.title}
-                        className="blog-mini-img"
-                      />
-                      <div className="blog-mini-info">
-                        <h5>{otherPost.title}</h5>
-                        <span>{otherPost.readTime || otherPost.category}</span>
-                      </div>
-                    </Link>
+                  {others.slice(0, 2).map((post) => (
+                    <Link key={post.slug} to={`/blog/${post.slug}`} className="blog-mini-card">{post.title}</Link>
                   ))}
                 </div>
               </div>
@@ -920,7 +905,6 @@ export default function BlogPost() {
         <section className="blog-related-section">
           <div className="container">
             <div className="blog-related-head">
-              <span className="sec-eyebrow">{isBn ? 'আরও পড়ুন' : 'Explore More Insights'}</span>
               <h2 className="sec-title">
                 {isBn ? (
                   <>
@@ -932,16 +916,14 @@ export default function BlogPost() {
                   </>
                 )}
               </h2>
-              <p className="sec-sub">
-                {isBn
-                  ? 'বাংলাদেশে বাসা, অফিস, এক্সিবিশন বুথ ও রিনোভেশন নিয়ে ইঞ্জিনিয়ারিং-সম্মত ডিজাইন পরামর্শ।'
-                  : 'Engineering-led interior design, commercial stall architecture, and renovation benchmarks in Bangladesh.'}
-              </p>
             </div>
             <div className="blog-related-grid">
               {others.map((p) => (
-                <BlogCard key={p.slug} post={p} />
+                <BlogCard key={p.slug} post={p} showExcerpt={false} />
               ))}
+            </div>
+            <div className="center mt-3">
+              <Link to="/blog" className="pill-btn outline">{isBn ? 'সব লেখা দেখুন' : 'All articles'}</Link>
             </div>
           </div>
         </section>

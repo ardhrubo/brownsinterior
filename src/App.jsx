@@ -26,10 +26,10 @@ const CostCalculatorPage = lazy(() => import('./components/ExtraPages').then((m)
 const CareersPage = lazy(() => import('./components/ExtraPages').then((m) => ({ default: m.CareersPage })));
 
 const ScrollToTop = () => {
-  const { pathname, key } = useLocation();
+  const { pathname, hash, key } = useLocation();
   React.useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [pathname, key]);
+    if (!hash) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [pathname, hash, key]);
   return null;
 };
 

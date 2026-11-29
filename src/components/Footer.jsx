@@ -26,25 +26,14 @@ export default function Footer() {
       <div className="container">
         <div className={`footer-top ${isBn ? 'is-bn' : ''}`}>
           <div>
-            <h2>
-              {isBn ? (
-                <>আপনার <em>স্বপ্নের ঘর বা অফিস</em> সাজাতে প্রস্তুত?</>
-              ) : (
-                <>Ready to Build Your <em>Dream Space?</em></>
-              )}
-            </h2>
-            <p>
-              {isBn
-                ? 'ফ্রি পরামর্শের জন্য যোগাযোগ করুন অথবা অনলাইনে আনুমানিক খরচ হিসাব করুন।'
-                : 'Book a free consultation or get an instant cost estimate.'}
-            </p>
+            <h2>{isBn ? 'আপনার প্রজেক্ট নিয়ে কথা বলুন' : 'Plan your project'}</h2>
           </div>
           <div className="footer-top-btns">
             <Link to="/cost-estimator" className="pill-btn glass" id="footer-calculator">
               <Calculator size={16} /> {isBn ? 'খরচ হিসাব করুন' : 'Estimate Cost'}
             </Link>
             <Link to="/contact" className="pill-btn" id="footer-consultation">
-              <Phone size={16} /> {isBn ? 'ফ্রি পরামর্শ নিন' : 'Book Consultation'}
+              <Phone size={16} /> {isBn ? 'ফ্রি পরামর্শ নিন' : 'Book a free consultation'}
             </Link>
           </div>
         </div>
@@ -58,9 +47,7 @@ export default function Footer() {
               <img src="/logo.svg" alt="Brown's Interiors Logo" width="316" height="48" className="footer-logo-img" />
             </Link>
             <p className="footer-desc">
-              {isBn
-                ? 'Engr. Aslam Sheikh-এর নেতৃত্বে Brown’s Interiors ঢাকা ও সারা বাংলাদেশে ফ্ল্যাট, ডুপ্লেক্স, অফিস ও এক্সিবিশন বুথের কমপ্লিট Interior Design ও Turnkey কাজ করে থাকে।'
-                : "Brown's Interiors is a premier interior design and execution studio providing professional design solutions for residential, commercial, and exhibition spaces all over Bangladesh and worldwide. Led by Engr. Aslam Sheikh."}
+              {isBn ? 'ঢাকায় স্থাপত্য, ইন্টেরিয়র ও নির্মাণ সেবা।' : 'Architecture, interiors and construction in Dhaka.'}
             </p>
             <div className="social-links">
               <a href="https://www.facebook.com/brownsinteriorsbd" target="_blank" rel="noreferrer" className="social-icon" aria-label="Facebook"><FaFacebook size={18} /></a>

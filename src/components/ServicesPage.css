@@ -258,21 +258,13 @@
   color: var(--text-color);
 }
 
-/* Sub-Services Interactive Chips */
-.sp-sub-chips-wrap {
-  margin-bottom: 1.5rem;
-  flex: 1;
-}
-
-.sp-chips-label {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--text-muted);
-  margin-bottom: 0.55rem;
-}
+.sp-directory-facts { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0 0 1rem; color: var(--text-muted); font-size: 0.95rem; }
+.sp-roadmap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; list-style: none; padding: 0; margin: 0; }
+.sp-roadmap li { padding-top: 1rem; border-top: 2px solid var(--gold); }
+.sp-roadmap li > span { color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.sp-roadmap h3 { margin: 0.4rem 0; font-size: 1.25rem; }
+.sp-roadmap p { color: var(--text-muted); line-height: 1.5; }
+@media (max-width: 700px) { .sp-roadmap { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .sp-sub-chips {
   display: flex;

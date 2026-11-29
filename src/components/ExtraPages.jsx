@@ -7,7 +7,7 @@ import {
   Briefcase, MapPin, Clock, Send, Loader2, ChevronDown, GraduationCap, ShieldCheck, Compass, Mail
 } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
-import { SectionHead, ProcessTimeline, BlogCard } from './HomeSections';
+import { SectionHead, BlogCard } from './HomeSections';
 import SEO from './SEO';
 import { testimonials, processSteps, blogPreviews, careerPositions } from '../data/siteData';
 import { submitInquiry } from '../lib/supabase';
@@ -73,6 +73,19 @@ const costCalcFaqs = [
   },
 ];
 
+function FaqList({ items }) {
+  return (
+    <div className="planning-faqs">
+      {items.map(({ q, a }) => (
+        <details key={q}>
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
 export function ProcessPage() {
   const { isBn } = useLanguage();
   return (
@@ -106,25 +119,33 @@ export function ProcessPage() {
           />
         </div>
       </section>
-      <ProcessTimeline />
+      <section className="section process-overview">
+        <div className="container">
+          <SectionHead title={isBn ? 'এক নজরে' : 'The six'} script={isBn ? 'কাজের ধাপ' : 'steps'} />
+          <nav aria-label={isBn ? 'কাজের ধাপ' : 'Project stages'}>
+            <ol className="step-index">
+              {processSteps.map((step) => (
+                <li key={step.step}>
+                  <a href={`#stage-${step.step}`}>
+                    <span aria-hidden="true">{step.step}</span>
+                    {isBn ? processStepsBn[step.step].title : step.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </div>
+      </section>
       <section className="section cream">
         <div className="container">
-          <SectionHead
-            eyebrow={isBn ? 'ধাপে ধাপে অগ্রগতি' : 'Step-by-Step Journey'}
-            title={isBn ? 'কীভাবে কাজ' : 'What to'}
-            script={isBn ? 'এগিয়ে যায়' : 'Expect'}
-            sub={
-              isBn
-                ? 'আপনার প্রজেক্টের প্রতিটি পর্যায় আমাদের আর্কিটেক্ট ও ইঞ্জিনিয়ারদের সরাসরি তত্ত্বাবধানে সম্পন্ন হয়।'
-                : 'Every phase of your project is documented, scheduled, and supervised by our engineering and design team.'
-            }
-          />
+          <SectionHead title={isBn ? 'প্রজেক্টের' : 'Project'} script={isBn ? 'সময়সূচি' : 'timeline'} />
           <div className="timeline">
             {processSteps.map((s, k) => {
               const localized = isBn ? (processStepsBn[s.step] || s) : s;
               return (
                 <motion.div
                   key={s.step}
+                  id={`stage-${s.step}`}
                   className={`tl-item ${k % 2 ? 'right' : 'left'}`}
                   initial={{ opacity: 0, y: 28 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -134,7 +155,6 @@ export function ProcessPage() {
                   <span className="tl-dot">{String(k + 1).padStart(2, '0')}</span>
                   <div className="tl-card clay">
                     <div className="tl-meta-row">
-                      {(localized.phase || s.phase) && <span className="tl-phase">{localized.phase || s.phase}</span>}
                       {(localized.duration || s.duration) && <span className="tl-duration">{localized.duration || s.duration}</span>}
                     </div>
                     <h3>{localized.title || s.title}</h3>
@@ -156,18 +176,10 @@ export function ProcessPage() {
       <section className="section">
         <div className="container" style={{ maxWidth: '860px' }}>
           <SectionHead
-            eyebrow={isBn ? 'প্রশ্নোত্তর' : 'Process FAQs'}
             title={isBn ? 'সাধারণ' : 'Common'}
             script={isBn ? 'প্রশ্নাবলি' : 'Questions'}
           />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            {processPageFaqs.map((faq) => (
-              <div key={faq.q} className="clay" style={{ padding: '1.35rem 1.5rem', borderRadius: '14px', background: '#fff', border: '1px solid #e5dfd8' }}>
-                <h3 style={{ fontSize: '1.02rem', marginBottom: '0.5rem', color: 'var(--text-color)' }}>{faq.q}</h3>
-                <p style={{ margin: 0, fontSize: '0.94rem', lineHeight: '1.7', color: '#4a433d' }}>{faq.a}</p>
-              </div>
-            ))}
-          </div>
+          <FaqList items={processPageFaqs} />
           <div style={{ display: 'flex', justifyContent: 'center', gap: '0.85rem', flexWrap: 'wrap', marginTop: '2rem' }}>
             <Link to="/cost-estimator" className="pill-btn dark">
               <Calculator size={15} /> Estimate Your Cost
@@ -410,7 +422,6 @@ export function CostCalculatorPage() {
                 <span className="calc-step-num">1</span>
                 Type of Space
               </h3>
-              <span className="calc-sec-badge">{selectedSpace.label}</span>
             </div>
             <div className="space-grid">
               {spaceTypes.map((s) => {
@@ -440,7 +451,6 @@ export function CostCalculatorPage() {
                 <span className="calc-step-num">2</span>
                 Area — <span className="calc-area">{area.toLocaleString()} sq ft</span>
               </h3>
-              <span className="calc-sec-badge">Floor Footprint</span>
             </div>
             <div className="calc-area-controls">
               <input
@@ -489,7 +499,6 @@ export function CostCalculatorPage() {
                 <span className="calc-step-num">3</span>
                 Finish Level
               </h3>
-              <span className="calc-sec-badge">{selectedPkg.label} Tier</span>
             </div>
             <div className="pkg-grid">
               {packages.map((p) => {
@@ -613,25 +622,12 @@ export function CostCalculatorPage() {
           </button>
         </div>
 
-        {/* Clean Reassuring Trust Strip */}
-        <div className="container" style={{ marginTop: '3.5rem' }}>
+        <div className="container calc-delivery-facts">
           <div className="calc-trust-strip">
-            <div className="calc-trust-item">
-              <CheckCircle2 size={18} />
-              <span>Turnkey Execution in Dhaka</span>
-            </div>
-            <div className="calc-trust-item">
-              <CheckCircle2 size={18} />
-              <span>Transparent Itemized BOQ</span>
-            </div>
-            <div className="calc-trust-item">
-              <CheckCircle2 size={18} />
-              <span>In-House Carpentry Workshop</span>
-            </div>
-            <div className="calc-trust-item">
-              <CheckCircle2 size={18} />
-              <span>1-Year Craftsmanship Support</span>
-            </div>
+            {(isBn
+              ? ['ঢাকায় টার্নকি সেবা', 'লিখিত বাজেট', 'নিজস্ব ওয়ার্কশপ', 'এক বছরের সার্ভিস']
+              : ['Dhaka turnkey delivery', 'Itemized budget', 'In-house workshop', 'One-year workmanship support']
+            ).map((fact) => <div key={fact} className="calc-trust-item"><CheckCircle2 size={16} /><span>{fact}</span></div>)}
           </div>
         </div>
       </section>
@@ -639,21 +635,13 @@ export function CostCalculatorPage() {
       <section className="section cream">
         <div className="container" style={{ maxWidth: '860px' }}>
           <SectionHead
-            eyebrow={isBn ? 'বাজেট ও BOQ গাইড' : 'Budgeting & BOQ FAQs'}
             title={isBn ? 'খরচ সম্পর্কে' : 'Pricing'}
             script={isBn ? 'প্রশ্নোত্তর' : 'Questions'}
           />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            {costCalcFaqs.map((faq) => (
-              <div key={faq.q} className="clay" style={{ padding: '1.35rem 1.5rem', borderRadius: '14px', background: '#fff', border: '1px solid #e5dfd8' }}>
-                <h3 style={{ fontSize: '1.02rem', marginBottom: '0.5rem', color: 'var(--text-color)' }}>{faq.q}</h3>
-                <p style={{ margin: 0, fontSize: '0.94rem', lineHeight: '1.7', color: '#4a433d' }}>{faq.a}</p>
-              </div>
-            ))}
-          </div>
+          <FaqList items={costCalcFaqs} />
           <div style={{ textAlign: 'center', marginTop: '2rem' }}>
             <Link to="/blog/interior-design-cost-in-bangladesh-guide" className="pill-btn dark">
-              Read Complete 2026 Dhaka BOQ &amp; Cost Guide <ArrowRight size={15} />
+              {isBn ? 'ঢাকার খরচের গাইড' : 'Dhaka cost guide'} <ArrowRight size={15} />
             </Link>
           </div>
         </div>
@@ -821,7 +809,6 @@ export function CareersPage() {
       <section className="section career-culture-section">
         <div className="container">
           <SectionHead
-            eyebrow="Studio Culture"
             title="Why Join"
             script="Brown's Interiors"
           />
@@ -854,7 +841,6 @@ export function CareersPage() {
       <section className="section cream career-jobs-section" id="open-positions">
         <div className="container">
           <SectionHead
-            eyebrow="Current Openings"
             title="Open"
             script="Positions"
           />
@@ -997,7 +983,6 @@ export function CareersPage() {
         <div className="container">
           <div className="career-apply-grid">
             <div className="career-apply-info">
-              <span className="sec-eyebrow">Submit Your Application</span>
               <h2>Apply Online</h2>
               <p className="career-apply-bn-lead">
                 Share your details &amp; portfolio link, or send your CV via WhatsApp or email.
@@ -1070,9 +1055,8 @@ export function CareersPage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="career-form">
-                  <h3>Candidate Application Form</h3>
                   <p className="career-form-sub">
-                    Complete the required (*) fields below and include a link to your CV or design portfolio.
+                    Fields marked * are required.
                   </p>
 
                   {errorMsg && <div className="career-form-error" role="alert">{errorMsg}</div>}

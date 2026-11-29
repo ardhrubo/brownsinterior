@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   UserRound,
   Award,
@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
 import { teamMembers } from '../data/siteData';
+import { useLanguage } from '../context/LanguageContext';
 import { SectionHead } from './HomeSections';
 import './Team.css';
 
@@ -40,8 +41,10 @@ const iconMap = {
   Compass,
 };
 
-function MemberCard({ member, index }) {
+function MemberCard({ member, index, full = false }) {
   const RoleIcon = iconMap[member.badgeIcon] || Award;
+  const { isBn } = useLanguage();
+  const ProfileInfo = full ? 'div' : 'details';
 
   return (
     <motion.article
@@ -58,7 +61,7 @@ function MemberCard({ member, index }) {
               src={member.image}
               alt={member.name}
               className="team-pro-photo"
-              loading="lazy"
+              loading="lazy" decoding="async"
             />
           ) : (
             <UserRound size={42} strokeWidth={1.4} />
@@ -71,16 +74,6 @@ function MemberCard({ member, index }) {
 
       <span className="team-pro-role">{member.role}</span>
       <h3 className="team-pro-name">{member.name}</h3>
-
-      {member.qualifications && member.qualifications.length > 0 && (
-        <div className="team-pro-creds" aria-label="Professional Credentials">
-          {member.qualifications.map((qualification) => (
-            <span key={qualification} className="team-pro-cred-badge">
-              {qualification}
-            </span>
-          ))}
-        </div>
-      )}
 
       {profileLinks.some(({ field }) => member[field]) && (
         <div className="team-pro-socials" role="group" aria-label={`${member.name}'s profile links`}>
@@ -100,27 +93,36 @@ function MemberCard({ member, index }) {
         </div>
       )}
 
-      <div className="team-pro-divider" aria-hidden="true" />
-      <p className="team-pro-resp">{member.responsibilities}</p>
+      <ProfileInfo className="team-profile-info">
+        {!full && <summary>{isBn ? 'প্রোফাইল দেখুন' : 'Profile details'}</summary>}
+        {member.qualifications?.length > 0 && (
+          <div className="team-pro-creds" aria-label="Professional credentials">
+            {member.qualifications.map((qualification) => (
+              <span key={qualification} className="team-pro-cred-badge">{qualification}</span>
+            ))}
+          </div>
+        )}
+        <p className="team-pro-resp">{member.responsibilities}</p>
+      </ProfileInfo>
     </motion.article>
   );
 }
 
 export default function Team({ cream = false, full = false }) {
+  const { isBn } = useLanguage();
+  const { hash } = useLocation();
+  const sectionRef = React.useRef(null);
+  React.useEffect(() => {
+    if (full && hash === '#team') sectionRef.current?.scrollIntoView({ behavior: 'instant' });
+  }, [full, hash]);
   const displayedMembers = teamMembers.slice(0, 3);
 
   return (
-    <section id="team" className={`section ${cream ? 'cream' : ''} team-section${full ? ' team-directory' : ''}`}>
+    <section ref={sectionRef} id="team" className={`section ${cream ? 'cream' : ''} team-section${full ? ' team-directory' : ''}`}>
       <div className="container">
         <SectionHead
-          eyebrow="Brown's Interiors"
-          title={full ? 'All Professional' : 'Our Professional'}
-          script="Team"
-          sub={
-            full
-              ? 'Complete Directory of Interior Designers, Civil Engineers & Specialists'
-              : 'Interior Design, Civil Structural Engineering & Systems Leadership'
-          }
+          title={isBn ? 'আমাদের' : 'Our'}
+          script={isBn ? 'টিম' : 'team'}
         />
 
         {full && <h2 className="team-directory-group-title">Management & leadership</h2>}
@@ -130,6 +132,7 @@ export default function Team({ cream = false, full = false }) {
               key={member.id || member.name}
               member={member}
               index={index}
+              full={full}
             />
           ))}
         </div>
@@ -139,7 +142,7 @@ export default function Team({ cream = false, full = false }) {
             <h2 className="team-directory-group-title">Our design & execution team</h2>
             <div className="team-pro-grid">
               {teamMembers.slice(3).map((member, index) => (
-                <MemberCard key={member.id || member.name} member={member} index={index} />
+                <MemberCard key={member.id || member.name} member={member} index={index} full />
               ))}
             </div>
           </div>
@@ -152,7 +155,7 @@ export default function Team({ cream = false, full = false }) {
               className="pill-btn dark"
               id="team-view-all-about-btn"
             >
-              <span>View All Team Members on About Page</span>
+              <span>{isBn ? 'পুরো টিম দেখুন' : 'Meet the full team'}</span>
               <ArrowRight size={15} />
             </Link>
           </div>

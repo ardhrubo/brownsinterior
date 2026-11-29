@@ -112,15 +112,9 @@ export default function Contact({ showHero = true, cream = false }) {
         <div className="container">
           {!showHero && (
             <SectionHead
-              eyebrow={isBn ? 'যোগাযোগ' : 'Get In Touch'}
-              title={isBn ? 'ফ্রি পরামর্শ' : 'Book a'}
-              script={isBn ? 'বুক করুন' : 'Consultation'}
+              title={isBn ? 'ফ্রি পরামর্শ' : 'Book a free'}
+              script={isBn ? 'বুক করুন' : 'consultation'}
               as="h2"
-              sub={
-                isBn
-                  ? 'স্বচ্ছ বাজেট (BOQ) এবং দক্ষ টিমের মাধ্যমে আপনার স্বপ্নের বাসা বা অফিস সাজাতে আমাদের সাথে কথা বলুন।'
-                  : "Let's plan, design, and build your space with transparent costing and turnkey execution."
-              }
             />
           )}
 
@@ -134,13 +128,7 @@ export default function Contact({ showHero = true, cream = false }) {
               transition={{ duration: 0.5 }}
             >
               <div className="contact-info-head">
-                <span className="contact-panel-tag">Brown's Interior</span>
-                <h3>{isBn ? 'আপনার প্রজেক্ট নিয়ে কথা বলুন' : "Let's Talk About Your Space"}</h3>
-                <p className="info-desc">
-                  {isBn
-                    ? 'ফ্রি পরামর্শ বা সাইট ভিজিটের জন্য কল করুন, হোয়াটসঅ্যাপ করুন অথবা মেসেজ পাঠান।'
-                    : 'Call, WhatsApp, or send a quick note for a free consultation.'}
-                </p>
+                <h3>{isBn ? 'উত্তরা স্টুডিও' : 'Uttara studio'}</h3>
               </div>
 
               <div className="info-items">
@@ -302,6 +290,9 @@ export default function Contact({ showHero = true, cream = false }) {
                         onChange={handleChange}
                         required
                       >
+                        {form.service_category && !servicesData.some((s) => s.title === form.service_category) && (
+                          <option value={form.service_category}>{form.service_category}</option>
+                        )}
                         {servicesData.map((s) => (
                           <option key={s.slug} value={s.title}>
                             {s.shortTitle || s.title}

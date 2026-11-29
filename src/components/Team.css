@@ -1,6 +1,9 @@
 .team-section {
   position: relative;
 }
+.team-profile-info { width: 100%; margin-top: 1rem; }
+.team-profile-info summary { padding: 0.65rem; border-top: 1px solid var(--border-color); color: var(--accent-ink); cursor: pointer; font-weight: 600; }
+.team-profile-info summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
 .team-section .container {
   max-width: 1240px;

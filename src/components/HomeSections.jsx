@@ -215,24 +215,33 @@ export function StatsBar() {
 }
 
 /* ---------------- VISUAL SERVICES SHOWCASE ---------------- */
+export function ServiceOptions({ options }) {
+  const { isBn } = useLanguage();
+  return (
+    <details className="service-options">
+      <summary>{isBn ? `সেবার তালিকা (${options.length.toLocaleString('bn-BD')})` : `Service options (${options.length})`}</summary>
+      <ul>
+        {options.map((opt) => (
+          <li key={opt.slug}>
+            <Link to={`/services/${opt.slug}`}>{isBn ? serviceOptionBn[opt.slug] || opt.title : opt.title}</Link>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 export function ServicesGrid() {
   const { isBn } = useLanguage();
   return (
     <section className="section services-white-section">
       <div className="container">
         <SectionHead
-          eyebrow={isBn ? 'আমাদের কাজ' : 'What We Do'}
           title={isBn ? 'আমাদের' : 'Our'}
-          script={isBn ? 'সার্ভিসসমূহ' : 'Expertise'}
-          sub={
-            isBn
-              ? 'ফ্ল্যাট, ডুপ্লেক্স, অফিস ও এক্সিবিশন বুথের কমপ্লিট ডিজাইন এবং নিখুঁত কাজ।'
-              : undefined
-          }
+          script={isBn ? 'সেবাসমূহ' : 'services'}
         />
         <div className="svc-visual-grid">
           {servicesData.map((s, idx) => {
-            const Icon = s.icon;
             const catTitle = isBn ? (serviceCategoryBn[s.slug]?.shortTitle || s.shortTitle || s.title) : (s.shortTitle || s.title);
             return (
               <motion.article
@@ -241,30 +250,16 @@ export function ServicesGrid() {
                 {...fadeUp}
                 transition={{ duration: 0.5, delay: (idx % 4) * 0.06 }}
               >
-                <Link to={`/services/${s.slug}`} className="svc-vcard-media">
-                  <img src={s.image} alt={catTitle} loading="lazy" decoding="async" />
-                  <div className="svc-vcard-shade" />
-                  <span className="svc-vcard-num">{s.number}</span>
-                  <div className="svc-vcard-badge"><Icon size={18} /></div>
-                </Link>
-
-                <div className="svc-vcard-body">
-                  <h3>
-                    <Link to={`/services/${s.slug}`}>{catTitle}</Link>
-                  </h3>
-
-                  <div className="svc-vcard-pills">
-                    {s.options.map((opt) => (
-                      <Link key={opt.slug} to={`/services/${opt.slug}`} className="svc-sub-pill">
-                        {isBn ? (serviceOptionBn[opt.slug] || opt.title) : opt.title}
-                      </Link>
-                    ))}
+                <Link to={`/services/${s.slug}`} className="svc-category-link">
+                  <div className="svc-vcard-media">
+                    <img src={s.image} alt="" loading="lazy" decoding="async" />
                   </div>
-
-                  <Link to={`/services/${s.slug}`} className="svc-more">
-                    {isBn ? `সব দেখুন (${s.options.length})` : `Explore (${s.options.length})`} <ArrowUpRight size={14} />
-                  </Link>
-                </div>
+                  <div className="svc-vcard-body">
+                    <h3>{catTitle}</h3>
+                    <ArrowUpRight size={18} aria-hidden="true" />
+                  </div>
+                </Link>
+                <ServiceOptions options={s.options} />
               </motion.article>
             );
           })}
@@ -273,9 +268,8 @@ export function ServicesGrid() {
           <motion.article className="svc-vcard svc-vcard-cta clay" {...fadeUp}>
             <div className="svc-vcard-cta-inner">
               <div className="svc-icon"><Calculator size={26} strokeWidth={1.6} /></div>
-              <span className="svc-cta-tag">{isBn ? 'বাজেট টুল' : 'Budget Tool'}</span>
-              <h3>{isBn ? 'খরচ হিসাব করুন' : 'Cost Estimator'}</h3>
-              <p>{isBn ? 'আপনার ফ্ল্যাট বা অফিসের আনুমানিক বাজেট হিসাব করুন।' : 'Instant ballpark budget for your space.'}</p>
+              <h3>{isBn ? 'বাজেটের ধারণা' : 'Project budget'}</h3>
+              <p>{isBn ? 'আপনার ফ্ল্যাট বা অফিসের আনুমানিক বাজেট হিসাব করুন।' : 'Get a budget range by floor area.'}</p>
               <Link to="/cost-estimator" className="pill-btn" style={{ marginTop: 'auto', justifyContent: 'center' }}>
                 {isBn ? 'খরচ হিসাব করুন' : 'Estimate Cost'} <ArrowRight size={15} />
               </Link>
@@ -298,14 +292,8 @@ export function FeaturedProjects({ limit = 5 }) {
     <section className="section">
       <div className="container">
         <SectionHead
-          eyebrow={isBn ? 'নির্বাচিত কাজ' : 'Selected Portfolio'}
-          title={isBn ? 'আমাদের' : 'Curated'}
-          script={isBn ? 'প্রজেক্টসমূহ' : 'Spaces'}
-          sub={
-            isBn
-              ? 'ঢাকা ও সারা বাংলাদেশে আমাদের করা বাসা, অফিস ও কমার্শিয়াল প্রজেক্টের কিছু কাজ।'
-              : undefined
-          }
+          title={isBn ? 'নির্বাচিত' : 'Selected'}
+          script={isBn ? 'প্রজেক্ট' : 'projects'}
         />
         <div className="proj-tabs">
           {cats.map((c) => (
@@ -328,8 +316,7 @@ export function FeaturedProjects({ limit = 5 }) {
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
               >
                 <Link to={`/project/${p.id}`} className="proj-card">
-                  <img src={p.image} alt={p.title} loading="lazy" />
-                  <div className="proj-index-badge">{String(idx + 1).padStart(2, '0')}</div>
+                  <img src={p.image} alt={p.title} loading="lazy" decoding="async" />
                   <div className="proj-info">
                     <div className="proj-meta-row">
                       <span className="proj-cat">{isBn ? (projectCategoryBn[p.category] || p.category) : p.category}</span>
@@ -343,7 +330,7 @@ export function FeaturedProjects({ limit = 5 }) {
                         </span>
                       )}
                       <span className="proj-explore-link">
-                        View <ArrowUpRight size={14} />
+                        <ArrowUpRight size={16} aria-hidden="true" />
                       </span>
                     </div>
                   </div>
@@ -440,14 +427,8 @@ export function TransformationShowcase() {
     <section className="section cream trans-section">
       <div className="container">
         <SectionHead
-          eyebrow={isBn ? 'নিখুঁত ফিনিশিং' : 'Craftsmanship & Execution'}
-          title={isBn ? 'খালি জায়গা থেকে' : 'From Raw Space to'}
-          script={isBn ? 'স্বপ্নের ঘর' : 'Living Art'}
-          sub={
-            isBn
-              ? '3D ডিজাইন থেকে শুরু করে আমাদের নিজস্ব ইঞ্জিনিয়ার ও দক্ষ মিস্ত্রিদের হাতে নিখুঁত ফিনিশিং।'
-              : undefined
-          }
+          title={isBn ? 'বসার ঘর' : 'A living room'}
+          script={isBn ? 'আগে ও পরে' : 'before and after'}
         />
 
         <div className="trans-grid">
@@ -559,10 +540,7 @@ export function TransformationShowcase() {
           {/* Right: Minimal 3-Option Material Finishes */}
           <div className="trans-specs-panel">
             <div className="trans-specs-head">
-              <span className="trans-specs-eyebrow" style={isBn ? { letterSpacing: 'normal' } : undefined}>
-                {isBn ? 'ম্যাটেরিয়াল ও ফিনিশিং' : 'Material Finishes'}
-              </span>
-              <h3>{isBn ? 'কাজের বিবরণ' : 'Key Details'}</h3>
+              <h3>{isBn ? 'উপকরণ ও ফিনিশ' : 'Materials and finishes'}</h3>
             </div>
 
             <div className="trans-specs-list">
@@ -618,7 +596,6 @@ export function ProcessTimeline({ showCta = false, cream = false }) {
     <section className={`section proc-motion-section ${cream ? 'cream' : ''}`}>
       <div className="container">
         <SectionHead
-          eyebrow={isBn ? 'কাজের পদ্ধতি' : 'How We Work'}
           title={isBn ? 'আমাদের কাজের' : 'Our Design'}
           script={isBn ? 'ধাপসমূহ' : 'Process'}
         />
@@ -651,12 +628,9 @@ export function ProcessTimeline({ showCta = false, cream = false }) {
                     <div className="proc-card-icon-box">
                       <StepIcon size={18} strokeWidth={1.7} />
                     </div>
-                    <span className="proc-phase-tag" style={isBn ? { letterSpacing: 'normal' } : undefined}>
-                      {localized.phase || s.phase}
-                    </span>
                   </div>
                   <h3>{localized.title || s.title}</h3>
-                  <p>{localized.text}</p>
+                  {!showCta && <p>{localized.text}</p>}
                 </div>
               </motion.div>
             );
@@ -716,7 +690,6 @@ export function TestimonialSlider({ cream = false }) {
     <section className={`section ${cream ? 'cream' : ''}`}>
       <div className="container">
         <SectionHead
-          eyebrow={isBn ? 'ক্লায়েন্টদের কথা' : 'Client Stories'}
           title={isBn ? 'ক্লায়েন্টদের' : 'Trusted by'}
           script={isBn ? 'মতামত' : 'Clients'}
         />
@@ -781,7 +754,7 @@ export function CostCTA() {
 }
 
 /* ---------------- BLOG ---------------- */
-export function BlogCard({ post }) {
+export function BlogCard({ post, showExcerpt = true }) {
   const { isBn } = useLanguage();
   if (!post) return null;
 
@@ -801,12 +774,9 @@ export function BlogCard({ post }) {
       <div className="blog-body">
         <small>{date} {readTime ? `· ${readTime}` : ''}</small>
         <h3>{title}</h3>
-        {excerpt && (
+        {showExcerpt && excerpt && (
           <p>{excerpt}</p>
         )}
-        <span className="svc-more">
-          {isBn ? 'বিস্তারিত পড়ুন' : 'Read Article'} <ArrowRight size={14} />
-        </span>
       </div>
     </Link>
   );
@@ -820,13 +790,12 @@ export function BlogPreview({ cream = false }) {
     <section className={`section ${cream ? 'cream' : ''}`}>
       <div className="container">
         <SectionHead
-          eyebrow={isBn ? 'ব্লগ ও গাইড' : 'Insights'}
           title={isBn ? 'নির্বাচিত' : 'Featured'}
           script={isBn ? 'আর্টিকেল' : 'Articles'}
         />
         <div className="grid-3">
           {displayedPosts.map((p, k) => (
-            <motion.div key={p.slug} {...fadeUp} transition={{ duration: 0.5, delay: k * 0.08 }}><BlogCard post={p} /></motion.div>
+            <motion.div key={p.slug} {...fadeUp} transition={{ duration: 0.5, delay: k * 0.08 }}><BlogCard post={p} showExcerpt={false} /></motion.div>
           ))}
         </div>
         <div className="center mt-3">

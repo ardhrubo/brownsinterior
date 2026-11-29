@@ -303,7 +303,6 @@ export default function ServiceDetail() {
         <section className="section cream" id="services-options-grid">
           <div className="container">
             <SectionHead
-              eyebrow={`Service ${category.number}`}
               title={category.shortTitle || category.title}
               script="Services"
             />
@@ -351,7 +350,6 @@ export default function ServiceDetail() {
       <section className={`section ${!isCategory ? 'cream' : ''}`}>
         <div className="container">
           <SectionHead
-            eyebrow="Scope of Work"
             title="What's"
             script="Included"
           />
@@ -381,7 +379,6 @@ export default function ServiceDetail() {
       <section className={`section ${isCategory ? 'cream' : ''}`} id="design-lookbook">
         <div className="container">
           <SectionHead
-            eyebrow="Visual Inspiration"
             title="Design"
             script="Lookbook"
           />
@@ -458,11 +455,14 @@ export default function ServiceDetail() {
           <div className="container">
             <div className="sd-editorial-grid">
               <div className="sd-editorial-copy">
-                <span className="sec-eyebrow">Engineering &amp; Design Approach</span>
                 <h2>How We Deliver {data.title} in Dhaka</h2>
-                {richContent.overview.map((para, idx) => (
-                  <p key={idx}>{para}</p>
-                ))}
+                <p>{richContent.overview[0]}</p>
+                {richContent.overview.length > 1 && (
+                  <details key={data.title} className="project-notes">
+                    <summary>More about our approach</summary>
+                    {richContent.overview.slice(1).map((para) => <p key={para}>{para}</p>)}
+                  </details>
+                )}
               </div>
 
               <div className="sd-standards-box clay">
@@ -494,7 +494,6 @@ export default function ServiceDetail() {
             {richContent.faqs?.length > 0 && (
               <div className="sd-faq-wrap">
                 <SectionHead
-                  eyebrow="Common Questions"
                   title={data.shortTitle || data.title}
                   script="FAQs"
                 />
@@ -580,7 +579,6 @@ export default function ServiceDetail() {
         <section className="section">
           <div className="container">
             <SectionHead
-              eyebrow={category.title}
               title="Other"
               script={`${category.shortTitle || category.title} Services`}
             />
@@ -589,15 +587,9 @@ export default function ServiceDetail() {
                 <Link key={sib.slug} to={`/services/${sib.slug}`} className="sd-visual-card">
                   <img src={sib.image} alt={sib.title} loading="lazy" />
                   <div className="sd-visual-card-overlay">
-                    <div className="sd-visual-card-tags">
-                      {(sib.highlights || []).slice(0, 2).map((t) => (
-                        <span key={t}>{t}</span>
-                      ))}
-                    </div>
                     <h3>{sib.title}</h3>
-                    <p>{sib.tagline || sib.desc}</p>
                     <span className="sd-visual-link">
-                      View Service Page <ArrowUpRight size={15} />
+                      <ArrowUpRight size={18} aria-hidden="true" />
                     </span>
                   </div>
                 </Link>
@@ -610,7 +602,7 @@ export default function ServiceDetail() {
       {/* Other Main Service Categories */}
       <section className={`section ${isCategory || siblingOptions.length > 0 ? 'cream' : ''}`}>
         <div className="container">
-          <SectionHead eyebrow="Full-Service Studio" title="Explore Other" script="Categories" />
+          <SectionHead title="Other" script="services" />
           <div className="sd-others">
             {otherCategories.map((s) => {
               const O = s.icon;

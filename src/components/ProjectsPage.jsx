@@ -65,8 +65,7 @@ export default function ProjectsPage() {
                   transition={{ duration: 0.4, delay: idx * 0.05 }}
                 >
                   <Link to={`/project/${p.id}`} className="proj-card">
-                    <img src={p.image} alt={p.title} loading="lazy" />
-                    <div className="proj-index-badge">{String(idx + 1).padStart(2, '0')}</div>
+                    <img src={p.image} alt={p.title} loading="lazy" decoding="async" />
                     <div className="proj-info">
                       <div className="proj-meta-row">
                         <span className="proj-cat">{isBn ? (projectCategoryBn[p.category] || p.category) : p.category}</span>
@@ -80,7 +79,7 @@ export default function ProjectsPage() {
                           </span>
                         )}
                         <span className="proj-explore-link">
-                          View <ArrowUpRight size={14} />
+                          <ArrowUpRight size={16} aria-hidden="true" />
                         </span>
                       </div>
                     </div>

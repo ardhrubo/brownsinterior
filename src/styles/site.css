@@ -25,8 +25,29 @@
 .section.dark .sec-eyebrow { color: var(--gold-dark); background: rgba(201, 181, 156, 0.18); }
 .sec-title { font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 600; line-height: 1.2; margin-bottom: 1rem; }
 .sec-title em { font-family: var(--font-script); font-style: normal; font-weight: 400; color: var(--gold-dark); font-size: 1.45em; }
+:where(section, footer) h2:not(:where(.sp-option-card *, .career-job-card *)),
+:is(.about-values, .contact-info-head, .trans-specs-head, .sd-standards-box, .sd-crosslink-head, .calc-sec-head, .project-notes) h3,
+:is(.footer-title, .blog-mid-cta-title, .blog-video-title, .blog-faqs-title, .blog-bottom-title) {
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+h2.sec-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3.2vw, 2.65rem);
+  line-height: 1.2;
+}
+h2.sec-title em { font-family: inherit; font-size: inherit; font-weight: inherit; }
 .section.dark .sec-title em { color: var(--gold-dark); }
 .sec-sub { color: var(--text-muted); line-height: 1.75; }
+.project-notes { border-top: 1px solid var(--border-color); }
+.project-notes summary { color: var(--accent-ink); font-weight: 600; cursor: pointer; padding: 0.9rem 0; }
+.project-notes summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.service-options { margin-top: auto; border-top: 1px solid var(--border-color); }
+.service-options summary { padding: 0.75rem 0; color: var(--accent-ink); font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+.service-options ul { list-style: none; padding: 0 0 0.65rem; margin: 0; }
+.service-options a { display: block; padding: 0.35rem 0; line-height: 1.45; color: var(--text-color); }
+.service-options a:hover { text-decoration: underline; }
+.service-options :is(a, summary):focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 .section.dark .sec-sub { color: var(--text-muted); }
 
 .sec-head.is-bn .sec-eyebrow,

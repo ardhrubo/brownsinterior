@@ -156,6 +156,7 @@ export async function prerenderRoutes(domain) {
     teamMembers,
     careerPositions,
     blogPreviews,
+    homeBlogPreviews,
   } = await import('../src/data/siteData.js');
 
   const routes = [];
@@ -164,17 +165,10 @@ export async function prerenderRoutes(domain) {
   // 0. Homepage (/)
   const homeServicesHtml = servicesData
     .map(
-      (s) => `<li>
-        <h3><a href="/services/${escapeHtml(s.slug)}">${escapeHtml(s.title)}</a></h3>
-        <p>${escapeHtml(s.tagline || s.description || '')}</p>
-        ${
-          Array.isArray(s.options) && s.options.length
-            ? `<p>${s.options
-                .map((o) => `<a href="/services/${escapeHtml(o.slug)}">${escapeHtml(o.title)}</a>`)
-                .join(' · ')}</p>`
-            : ''
-        }
-      </li>`
+      (s) => `<li><a href="/services/${escapeHtml(s.slug)}">${escapeHtml(s.shortTitle || s.title)}</a>
+        <details><summary>Service options (${s.options.length})</summary><ul>${s.options
+          .map((opt) => `<li><a href="/services/${escapeHtml(opt.slug)}">${escapeHtml(opt.title)}</a></li>`)
+          .join('')}</ul></details></li>`
     )
     .join('');
 
@@ -185,11 +179,8 @@ export async function prerenderRoutes(domain) {
     )
     .join('');
 
-  const homeBlogsHtml = blogPreviews
-    .slice(0, 3)
-    .map(
-      (b) => `<li><a href="/blog/${escapeHtml(b.slug)}">${escapeHtml(b.title)}</a> — ${escapeHtml(b.excerpt || '')}</li>`
-    )
+  const homeBlogsHtml = homeBlogPreviews
+    .map((b) => `<li><a href="/blog/${escapeHtml(b.slug)}">${escapeHtml(b.title)}</a></li>`)
     .join('');
 
   routes.push({

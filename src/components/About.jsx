@@ -2,8 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
-  Target,
-  ShieldCheck,
   ArrowRight,
   CheckCircle2,
   Quote,
@@ -15,13 +13,6 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import './About.css';
-
-const quickHighlights = [
-  { en: 'Led by Engr. Aslam Sheikh', bn: 'ইঞ্জিনিয়ার আসলাম শেখের নেতৃত্বে' },
-  { en: 'All Over Bangladesh & Worldwide Design Service', bn: 'সারা বাংলাদেশ ও বিদেশে অনলাইন ডিজাইন সার্ভিস' },
-  { en: 'Architecture · Interior · Structural', bn: 'Architecture · Interior · Structural' },
-  { en: 'Transparent BOQ & Turnkey Build', bn: 'স্বচ্ছ বাজেট (BOQ) ও কমপ্লিট Turnkey কাজ' },
-];
 
 export default function About({ full = false }) {
   const { isBn } = useLanguage();
@@ -46,10 +37,8 @@ export default function About({ full = false }) {
                 decoding="async"
               />
               <div className="experience-badge">
-                <span className="years">10+</span>
-                <span className="text">
-                  Years of<br />Excellence
-                </span>
+                <span className="years">{isBn ? '১০+' : '10+'}</span>
+                <span className="text">{isBn ? 'বছরের অভিজ্ঞতা' : 'Years in practice'}</span>
               </div>
             </div>
           </motion.div>
@@ -61,34 +50,21 @@ export default function About({ full = false }) {
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.7, delay: 0.15 }}
           >
-            <span className="sec-eyebrow">{isBn ? 'আমাদের স্টুডিও' : 'The Studio'}</span>
-            <h2 className="sec-title about-title">
-              {isBn ? (
-                <>যেখানে <em>ডিজাইন</em> ও ইঞ্জিনিয়ারিং একসাথে মেলে।</>
-              ) : (
-                <>Where <em>Design</em> Meets Engineering.</>
-              )}
-            </h2>
+            <h2 className="sec-title about-title">{isBn ? 'আমাদের স্টুডিও' : 'The studio'}</h2>
             <p className="about-description">
               {isBn ? (
-                <>
-                  <strong>Engr. Aslam Sheikh</strong>-এর নেতৃত্বে আমরা সারা বাংলাদেশে ফ্ল্যাট, ডুপ্লেক্স, অফিস ও এক্সিবিশন বুথের Interior Design ও Turnkey বাস্তবায়ন করছি, পাশাপাশি দেশ-বিদেশে অনলাইন Architectural Design সার্ভিসও দিয়ে থাকি।
-                </>
+                <>প্রকৌশলী <strong>আসলাম শেখ</strong> ঢাকার এই স্টুডিওর নেতৃত্ব দেন। আমরা সারা বাংলাদেশে নকশা ও নির্মাণের কাজ করি এবং বিদেশের প্রজেক্টের জন্যও নকশা তৈরি করি।</>
               ) : (
-                <>
-                  Led by <strong>Engr. Aslam Sheikh</strong>, we design and build bespoke homes, offices, and exhibition spaces all over Bangladesh, alongside worldwide architectural and interior design services.
-                </>
+                <><strong>Engr. Aslam Sheikh</strong> leads our Dhaka studio. We design and build across Bangladesh and offer architectural and interior design worldwide.</>
               )}
             </p>
 
             {!full && (
               <ul className="about-quick-list">
-                {quickHighlights.map((item) => (
-                  <li key={item.en}>
-                    <CheckCircle2 size={16} />
-                    <span>{isBn ? item.bn : item.en}</span>
-                  </li>
-                ))}
+                <li><CheckCircle2 size={16} /> {isBn ? 'স্থাপত্য ও ইন্টেরিয়র' : 'Architecture and interiors'}</li>
+                <li><CheckCircle2 size={16} /> {isBn ? 'কাঠামোগত পরামর্শ' : 'Structural consultancy'}</li>
+                <li><CheckCircle2 size={16} /> {isBn ? 'খাতভিত্তিক বাজেট' : 'Itemized budgets'}</li>
+                <li><CheckCircle2 size={16} /> {isBn ? 'টার্নকি নির্মাণ' : 'Turnkey construction'}</li>
               </ul>
             )}
 
@@ -96,7 +72,7 @@ export default function About({ full = false }) {
               <p className="about-description">
                 {isBn
                   ? 'আমাদের নিজস্ব টিম 3D ডিজাইন, স্বচ্ছ BOQ বাজেট, Structural পরামর্শ, কাস্টম ফার্নিচার ও কমপ্লিট Turnkey কাজ এক ছাদের নিচে সম্পন্ন করে।'
-                  : 'Our in-house team unites interior architecture, structural consultancy, custom millwork, and turnkey execution—backed by 3D visualization and itemized budgets.'}
+                  : 'Our architects and engineers prepare 3D views and an itemized budget before our workshop begins fabrication.'}
               </p>
             )}
 
@@ -127,7 +103,7 @@ export default function About({ full = false }) {
                       src="/team/engr-aslam-sheikh.webp"
                       alt="Engr. Aslam Sheikh - Founder & Principal Designer"
                       className="founder-portrait-img"
-                      loading="lazy"
+                      loading="lazy" decoding="async"
                     />
                   </div>
                   <div className="founder-photo-caption">
@@ -230,38 +206,14 @@ export default function About({ full = false }) {
             </motion.div>
 
             <div className="about-values">
-              <motion.div
-                className="value-card"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-              >
-                <div className="value-icon"><Target size={26} strokeWidth={1.5} /></div>
-                <h3>{isBn ? 'আমাদের লক্ষ্য' : 'Our Mission'}</h3>
-                <p>
-                  {isBn
-                    ? 'স্মার্ট স্পেস প্ল্যানিং, আসল ম্যাটেরিয়াল এবং Civil Engineering নিখুঁততায় টেকসই ও নান্দনিক স্পেস তৈরি করা।'
-                    : 'Crafting enduring spaces through smart spatial planning, honest materials, and civil structural engineering precision.'}
-                </p>
-              </motion.div>
-              <motion.div
-                className="value-card dark"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.12 }}
-              >
-                <div className="value-icon"><ShieldCheck size={26} strokeWidth={1.5} /></div>
-                <h3>{isBn ? 'আমাদের অঙ্গীকার' : 'Our Commitment'}</h3>
-                <p className="commitment">
-                  {isBn ? (
-                    <>সৃজনশীল ডিজাইন। <span>পেশাদার প্রকৌশল।</span> নির্ভরযোগ্য মান।</>
-                  ) : (
-                    <>Creative Design. <span>Professional Engineering.</span> Quality You Can Trust.</>
-                  )}
-                </p>
-              </motion.div>
+              <div className="value-card">
+                <h3>{isBn ? 'আমাদের লক্ষ্য' : 'Our mission'}</h3>
+                <p>{isBn ? 'দৈনন্দিন ব্যবহারের কথা ভেবে প্রতিটি ঘরের নকশা করি।' : 'Plan each room around the people who use it.'}</p>
+              </div>
+              <div className="value-card dark">
+                <h3>{isBn ? 'আমাদের অঙ্গীকার' : 'Our commitment'}</h3>
+                <p>{isBn ? 'কাজ শুরুর আগেই নকশা, উপকরণ ও খরচ আপনার সঙ্গে ঠিক করি।' : 'Agree the drawings, materials and costs with you before work begins.'}</p>
+              </div>
             </div>
           </>
         )}
