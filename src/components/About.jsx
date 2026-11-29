@@ -156,7 +156,7 @@ export default function About({ full = false }) {
                   <div className="founder-credentials-list">
                     <div className="founder-credential-item">
                       <div className="credential-icon-wrap">
-                        <GraduationCap size={18} />
+                        <Building2 size={18} />
                       </div>
                       <div className="credential-details">
                         <strong className="credential-title">Dip. Architecture &amp; Interior Design</strong>
@@ -165,7 +165,7 @@ export default function About({ full = false }) {
                     </div>
                     <div className="founder-credential-item">
                       <div className="credential-icon-wrap">
-                        <Building2 size={18} />
+                        <GraduationCap size={18} />
                       </div>
                       <div className="credential-details">
                         <strong className="credential-title">B.Sc. in Civil Engineering</strong>
