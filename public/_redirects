@@ -1,7 +1,7 @@
-# Canonical host redirects (Cloudflare Pages)
-https://www.brownsinteriorsbd.com/* https://brownsinteriorsbd.com/:splat 301!
-https://brownsinterior.com/* https://brownsinteriorsbd.com/:splat 301!
-https://www.brownsinterior.com/* https://brownsinteriorsbd.com/:splat 301!
+# Note: Canonical host redirects (www.brownsinteriorsbd.com, brownsinterior.com,
+# www.brownsinterior.com -> https://brownsinteriorsbd.com) must be configured in
+# Cloudflare Dashboard -> Rules -> Redirect Rules (Workers/Pages _redirects only
+# allows relative source URLs).
 
 # Legacy & alias route permanent redirects
 /team /about 301
