@@ -65,6 +65,7 @@
 }
 
 .floating-item.whatsapp { background: #25D366; }
+.floating-item.facebook { background: #1877F2; }
 .floating-item.phone { background: var(--accent-color); }
 .floating-item.mail { background: #333; }
 

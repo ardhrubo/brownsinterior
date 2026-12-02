@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { MessageCircle, Phone, X, Mail } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa';
+import { FaWhatsapp, FaFacebookF } from 'react-icons/fa';
 import { getWhatsAppUrl } from '../data/siteData';
 import './FloatingContact.css';
 
@@ -21,6 +21,16 @@ export default function FloatingContact() {
         <a href="mailto:info@brownsinteriorsbd.com" className="floating-item mail">
           <Mail size={20} />
           <span className="tooltip">Email</span>
+        </a>
+        <a
+          href="https://www.facebook.com/brownsinteriorsbd"
+          target="_blank"
+          rel="noreferrer"
+          className="floating-item facebook"
+          aria-label="Facebook"
+        >
+          <FaFacebookF size={18} />
+          <span className="tooltip">Facebook</span>
         </a>
       </div>
       
