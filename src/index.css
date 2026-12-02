@@ -1,3 +1,21 @@
+@font-face {
+  font-family: 'MinimalAmp';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./assets/fonts/amp-minimal.woff2') format('woff2');
+  unicode-range: U+0026;
+}
+
+@font-face {
+  font-family: 'MinimalAmp';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./assets/fonts/amp-minimal.woff2') format('woff2');
+  unicode-range: U+0026;
+}
+
 :root {
   --bg-color: #ffffff;
   --surface-color: #f7f4f0;
@@ -17,8 +35,8 @@
   
   --font-sans: 'Inter', 'Noto Sans Bengali', sans-serif;
   --font-serif: 'Montserrat', 'Noto Sans Bengali', sans-serif;
-  --font-display: 'Playfair Display', 'Noto Sans Bengali', Georgia, serif;
-  --font-massive: 'Playfair Display', 'Noto Sans Bengali', Georgia, serif;
+  --font-display: 'MinimalAmp', 'Playfair Display', 'Noto Sans Bengali', Georgia, serif;
+  --font-massive: 'MinimalAmp', 'Playfair Display', 'Noto Sans Bengali', Georgia, serif;
 }
 
 [lang="bn"] {

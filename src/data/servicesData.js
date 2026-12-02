@@ -88,7 +88,7 @@ export const servicesData = [
           'BED ROOM — Grand Suite & Chandelier',
           'KITCHEN — Modern Chef Island & Cabinetry',
           'KITCHEN — Semi-Open Modular Layout',
-          'KITCHEN — High-Gloss Acrylic Cabinetry',
+          'KITCHEN — HPL Cabinetry',
           'LIVING — Grand Hall & Italian Marble Flooring',
           'LIVING — Panoramic Lounge & Back-Lit Marble Library',
           'LIVING — Formal Living & Travertine Wall',

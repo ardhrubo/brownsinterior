@@ -1,7 +1,17 @@
 .team-section {
   position: relative;
 }
+.team-pro-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
 .team-profile-info { width: 100%; margin-top: 1rem; }
+details.team-profile-info {
+  margin-top: auto;
+  padding-top: 1rem;
+}
 .team-profile-info summary { padding: 0.65rem; border-top: 1px solid var(--border-color); color: var(--accent-ink); cursor: pointer; font-weight: 600; }
 .team-profile-info summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
@@ -131,7 +141,7 @@
   line-height: 1.25;
   min-height: 2.4rem;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
 }
 
@@ -264,6 +274,25 @@
     width: 100%;
     max-width: 280px;
     justify-content: center;
+  }
+}
+
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 681px) {
+    .team-pro-card {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 2;
+      row-gap: 0;
+      justify-items: center;
+      align-items: start;
+      height: auto;
+    }
+
+    .team-pro-card .team-profile-info {
+      margin-top: 0;
+      padding-top: 1rem;
+    }
   }
 }
 

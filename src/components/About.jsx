@@ -53,9 +53,9 @@ export default function About({ full = false }) {
             <h2 className="sec-title about-title">{isBn ? 'আমাদের স্টুডিও' : 'The studio'}</h2>
             <p className="about-description">
               {isBn ? (
-                <>প্রকৌশলী <strong>আসলাম শেখ</strong> ঢাকার এই স্টুডিওর নেতৃত্ব দেন। আমরা সারা বাংলাদেশে নকশা ও নির্মাণের কাজ করি এবং বিদেশের প্রজেক্টের জন্যও নকশা তৈরি করি।</>
+                <>প্রকৌশলী <strong>আসলাম শেখ</strong> আমাদের স্টুডিওর নেতৃত্ব দেন। আমরা সারা বাংলাদেশে নকশা ও নির্মাণের কাজ করি এবং বিদেশের প্রজেক্টের জন্যও নকশা তৈরি করি।</>
               ) : (
-                <><strong>Engr. Aslam Sheikh</strong> leads our Dhaka studio. We design and build across Bangladesh and offer architectural and interior design worldwide.</>
+                <><strong>Engr. Aslam Sheikh</strong> leads our studio. We design and build across Bangladesh and offer architectural and interior design worldwide.</>
               )}
             </p>
 

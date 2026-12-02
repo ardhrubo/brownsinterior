@@ -54,44 +54,46 @@ function MemberCard({ member, index, full = false }) {
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
     >
-      <div className="team-pro-avatar-wrap">
-        <div className={`team-pro-avatar ${member.image ? 'has-image' : ''}`} aria-hidden={!member.image}>
-          {member.image ? (
-            <img
-              src={member.image}
-              alt={member.name}
-              className="team-pro-photo"
-              loading="lazy" decoding="async"
-            />
-          ) : (
-            <UserRound size={42} strokeWidth={1.4} />
-          )}
+      <div className="team-pro-head">
+        <div className="team-pro-avatar-wrap">
+          <div className={`team-pro-avatar ${member.image ? 'has-image' : ''}`} aria-hidden={!member.image}>
+            {member.image ? (
+              <img
+                src={member.image}
+                alt={member.name}
+                className="team-pro-photo"
+                loading="lazy" decoding="async"
+              />
+            ) : (
+              <UserRound size={42} strokeWidth={1.4} />
+            )}
+          </div>
+          <span className="team-pro-role-badge" title={member.role}>
+            <RoleIcon size={15} strokeWidth={2} />
+          </span>
         </div>
-        <span className="team-pro-role-badge" title={member.role}>
-          <RoleIcon size={15} strokeWidth={2} />
-        </span>
+
+        <span className="team-pro-role">{member.role}</span>
+        <h3 className="team-pro-name">{member.name}</h3>
+
+        {profileLinks.some(({ field }) => member[field]) && (
+          <div className="team-pro-socials" role="group" aria-label={`${member.name}'s profile links`}>
+            {profileLinks.filter(({ field }) => member[field]).map(({ field, label, Icon }) => (
+              <a
+                key={field}
+                href={member[field]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="team-pro-social-link"
+                aria-label={`${member.name} — ${label}`}
+                title={label}
+              >
+                <Icon size={18} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        )}
       </div>
-
-      <span className="team-pro-role">{member.role}</span>
-      <h3 className="team-pro-name">{member.name}</h3>
-
-      {profileLinks.some(({ field }) => member[field]) && (
-        <div className="team-pro-socials" role="group" aria-label={`${member.name}'s profile links`}>
-          {profileLinks.filter(({ field }) => member[field]).map(({ field, label, Icon }) => (
-            <a
-              key={field}
-              href={member[field]}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="team-pro-social-link"
-              aria-label={`${member.name} — ${label}`}
-              title={label}
-            >
-              <Icon size={18} aria-hidden="true" />
-            </a>
-          ))}
-        </div>
-      )}
 
       <ProfileInfo className="team-profile-info">
         {!full && <summary>{isBn ? 'প্রোফাইল দেখুন' : 'Profile details'}</summary>}
