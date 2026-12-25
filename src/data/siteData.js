@@ -389,6 +389,11 @@ export const teamMembers = [
   },
 ];
 
+export const STUDIO_STREET_ADDRESS = 'Plot 30, Road 3/B, Block D, Uttara';
+export const STUDIO_ADDRESS = 'Plot 30, Road 3/B, Block D, Uttara, Dhaka-1230, Bangladesh';
+export const STUDIO_MAPS_URL =
+  'https://maps.google.com/?q=Plot+30,+Road+3/B,+Block+D,+Uttara,+Dhaka-1230,+Bangladesh';
+
 export const WHATSAPP_NUMBER = '8801768436319';
 export const DEFAULT_WHATSAPP_MESSAGE = `Hello Brown’s Interiors,
 

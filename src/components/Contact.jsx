@@ -8,7 +8,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 import { SectionHead } from './HomeSections';
 import SEO from './SEO';
 import { servicesData } from '../data/servicesData';
-import { getWhatsAppUrl } from '../data/siteData';
+import { getWhatsAppUrl, STUDIO_ADDRESS, STUDIO_MAPS_URL } from '../data/siteData';
 import { submitInquiry, NOTIFICATION_EMAIL } from '../lib/supabase';
 import { useLanguage } from '../context/LanguageContext';
 import './Contact.css';
@@ -172,13 +172,18 @@ export default function Contact({ showHero = true, cream = false }) {
                   </div>
                 </a>
 
-                <div className="info-item">
+                <a
+                  href={STUDIO_MAPS_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="info-item"
+                >
                   <div className="info-icon"><MapPin size={18} /></div>
                   <div>
                     <h4>Studio</h4>
-                    <p>Uttara, Dhaka, Bangladesh</p>
+                    <p>{STUDIO_ADDRESS}</p>
                   </div>
-                </div>
+                </a>
 
                 <div className="info-item">
                   <div className="info-icon"><Clock size={18} /></div>

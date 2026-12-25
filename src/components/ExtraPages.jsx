@@ -4,12 +4,21 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   Star, Quote, ArrowRight, CheckCircle2, Award, Calculator, Home, Building2, Layers,
-  Briefcase, MapPin, Clock, Send, Loader2, ChevronDown, GraduationCap, ShieldCheck, Compass, Mail
+  Briefcase, MapPin, Clock, Send, Loader2, ChevronDown, GraduationCap, ShieldCheck, Compass, Mail,
+  LayoutGrid, ClipboardList, Hammer, KeyRound
 } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { SectionHead, BlogCard } from './HomeSections';
 import SEO from './SEO';
-import { testimonials, processSteps, blogPreviews, careerPositions } from '../data/siteData';
+import {
+  testimonials,
+  processSteps,
+  blogPreviews,
+  careerPositions,
+  STUDIO_ADDRESS,
+  STUDIO_STREET_ADDRESS,
+  STUDIO_MAPS_URL,
+} from '../data/siteData';
 import { submitInquiry } from '../lib/supabase';
 import { useLanguage, processStepsBn } from '../context/LanguageContext';
 import '../styles/site.css';
@@ -86,6 +95,8 @@ function FaqList({ items }) {
   );
 }
 
+const processOverviewIcons = [Compass, LayoutGrid, Layers, ClipboardList, Hammer, KeyRound];
+
 export function ProcessPage() {
   const { isBn } = useLanguage();
   return (
@@ -119,19 +130,47 @@ export function ProcessPage() {
           />
         </div>
       </section>
-      <section className="section process-overview">
+      <section className={`section process-overview ${isBn ? 'is-bn' : ''}`}>
         <div className="container">
           <SectionHead title={isBn ? 'এক নজরে' : 'The six'} script={isBn ? 'কাজের ধাপ' : 'steps'} />
           <nav aria-label={isBn ? 'কাজের ধাপ' : 'Project stages'}>
             <ol className="step-index">
-              {processSteps.map((step) => (
-                <li key={step.step}>
-                  <a href={`#stage-${step.step}`}>
-                    <span aria-hidden="true">{step.step}</span>
-                    {isBn ? processStepsBn[step.step].title : step.title}
-                  </a>
-                </li>
-              ))}
+              {processSteps.map((step, idx) => {
+                const StepIcon = processOverviewIcons[idx] || Compass;
+                const localized = isBn ? (processStepsBn[step.step] || step) : step;
+                return (
+                  <motion.li
+                    key={step.step}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-40px' }}
+                    transition={{ duration: 0.4, delay: idx * 0.06 }}
+                  >
+                    <a href={`#stage-${step.step}`} className="step-index-card">
+                      <div className="step-index-top">
+                        <span className="step-index-icon" aria-hidden="true">
+                          <StepIcon size={19} strokeWidth={1.75} />
+                        </span>
+                        <span className="step-index-num" aria-hidden="true">{step.step}</span>
+                      </div>
+                      <div className="step-index-body">
+                        <span className="step-index-phase">{localized.phase || step.phase}</span>
+                        <span className="step-index-title">{localized.title || step.title}</span>
+                        <p className="step-index-desc">{localized.text || step.text}</p>
+                      </div>
+                      <div className="step-index-foot">
+                        <span className="step-index-duration">
+                          <Clock size={13} aria-hidden="true" />
+                          {localized.duration || step.duration}
+                        </span>
+                        <span className="step-index-arrow" aria-hidden="true">
+                          <ArrowRight size={15} />
+                        </span>
+                      </div>
+                    </a>
+                  </motion.li>
+                );
+              })}
             </ol>
           </nav>
         </div>
@@ -714,7 +753,7 @@ export function CareersPage() {
           '@type': 'Place',
           address: {
             '@type': 'PostalAddress',
-            streetAddress: 'Uttara',
+            streetAddress: STUDIO_STREET_ADDRESS,
             addressLocality: 'Dhaka',
             postalCode: '1230',
             addressCountry: 'BD',
@@ -1012,13 +1051,18 @@ export function CareersPage() {
                     <span>+880 1768-436319</span>
                   </div>
                 </a>
-                <div className="career-channel-item">
+                <a
+                  href={STUDIO_MAPS_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="career-channel-item"
+                >
                   <MapPin size={18} />
                   <div>
                     <strong>Studio Location</strong>
-                    <span>Uttara, Dhaka-1230, Bangladesh</span>
+                    <span>{STUDIO_ADDRESS}</span>
                   </div>
-                </div>
+                </a>
               </div>
             </div>
 

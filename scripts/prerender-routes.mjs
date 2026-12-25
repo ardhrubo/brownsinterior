@@ -132,7 +132,7 @@ function buildNavFooterHtml() {
     <a href="/">Home</a> · <a href="/about">About</a> · <a href="/services">Services</a> · <a href="/projects">Projects</a> · <a href="/process">Process</a> · <a href="/testimonials">Testimonials</a> · <a href="/cost-estimator">Cost Calculator</a> · <a href="/careers">Careers</a> · <a href="/blog">Blog</a> · <a href="/contact">Contact</a>
   </nav>
   <footer style="margin-top:16px;font-size:14px;color:#5a524a">
-    <p>Brown's Interiors - ইন্টেরিয়র ডিজাইন স্টুডিও · Uttara, Dhaka-1230, Bangladesh · Phone / WhatsApp: +880 1768-436319 · Email: info@brownsinteriorsbd.com</p>
+    <p>Brown's Interiors - ইন্টেরিয়র ডিজাইন স্টুডিও · Plot 30, Road 3/B, Block D, Uttara, Dhaka-1230, Bangladesh · Phone / WhatsApp: +880 1768-436319 · Email: info@brownsinteriorsbd.com</p>
   </footer>`;
 }
 
@@ -447,7 +447,7 @@ export async function prerenderRoutes(domain) {
       "Join Brown's Interiors in Uttara, Dhaka. Explore open roles for Interior Designers, 3D Visualizers, Project Architects, Site Engineers, and Interns.",
     keywords: "Interior Design Jobs Dhaka, Architect Jobs Bangladesh, Civil Engineer Jobs Dhaka, 3D Visualizer Jobs, Brown's Interiors Careers",
     bodyHtml: `<h1>Careers at Brown's Interiors</h1>
-      <p>Join our architects, interior designers, 3D visualizers, and site engineers at our Uttara, Dhaka-1230 studio. Send your CV and portfolio to <a href="mailto:career@brownsinteriorsbd.com">career@brownsinteriorsbd.com</a>.</p>
+      <p>Join our architects, interior designers, 3D visualizers, and site engineers at our Uttara studio (Plot 30, Road 3/B, Block D, Uttara, Dhaka-1230, Bangladesh). Send your CV and portfolio to <a href="mailto:career@brownsinteriorsbd.com">career@brownsinteriorsbd.com</a>.</p>
       <h2>Open Positions (${careerPositions.length})</h2>
       <ul>${careerPositions
         .map(
@@ -479,7 +479,7 @@ export async function prerenderRoutes(domain) {
       <p>Let's plan, design, and build your residential apartment, duplex villa, corporate office, retail showroom, or trade exhibition booth with transparent itemized BOQ costing and civil-engineer-led turnkey execution across Dhaka, Bangladesh, and worldwide.</p>
       <h2>Studio Contact Details</h2>
       <ul>
-        <li><strong>Studio Location:</strong> Uttara, Dhaka-1230, Bangladesh</li>
+        <li><strong>Studio Location:</strong> Plot 30, Road 3/B, Block D, Uttara, Dhaka-1230, Bangladesh</li>
         <li><strong>Direct Phone &amp; WhatsApp:</strong> +880 1768-436319</li>
         <li><strong>General &amp; Project Inquiries:</strong> info@brownsinteriorsbd.com</li>
         <li><strong>Careers &amp; Recruitment:</strong> career@brownsinteriorsbd.com</li>
