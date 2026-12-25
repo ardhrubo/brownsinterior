@@ -4,8 +4,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   Star, Quote, ArrowRight, CheckCircle2, Award, Calculator, Home, Building2, Layers,
-  Briefcase, MapPin, Clock, Send, Loader2, ChevronDown, GraduationCap, ShieldCheck, Compass, Mail,
-  LayoutGrid, ClipboardList, Hammer, KeyRound
+  Briefcase, MapPin, Clock, Send, Loader2, ChevronDown, GraduationCap, ShieldCheck, Compass, Mail
 } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { SectionHead, BlogCard } from './HomeSections';
@@ -95,8 +94,6 @@ function FaqList({ items }) {
   );
 }
 
-const processOverviewIcons = [Compass, LayoutGrid, Layers, ClipboardList, Hammer, KeyRound];
-
 export function ProcessPage() {
   const { isBn } = useLanguage();
   return (
@@ -135,40 +132,16 @@ export function ProcessPage() {
           <SectionHead title={isBn ? 'এক নজরে' : 'The six'} script={isBn ? 'কাজের ধাপ' : 'steps'} />
           <nav aria-label={isBn ? 'কাজের ধাপ' : 'Project stages'}>
             <ol className="step-index">
-              {processSteps.map((step, idx) => {
-                const StepIcon = processOverviewIcons[idx] || Compass;
+              {processSteps.map((step) => {
                 const localized = isBn ? (processStepsBn[step.step] || step) : step;
                 return (
-                  <motion.li
-                    key={step.step}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-40px' }}
-                    transition={{ duration: 0.4, delay: idx * 0.06 }}
-                  >
-                    <a href={`#stage-${step.step}`} className="step-index-card">
-                      <div className="step-index-top">
-                        <span className="step-index-icon" aria-hidden="true">
-                          <StepIcon size={19} strokeWidth={1.75} />
-                        </span>
-                        <span className="step-index-num" aria-hidden="true">{step.step}</span>
-                      </div>
-                      <div className="step-index-body">
-                        <span className="step-index-phase">{localized.phase || step.phase}</span>
-                        <span className="step-index-title">{localized.title || step.title}</span>
-                        <p className="step-index-desc">{localized.text || step.text}</p>
-                      </div>
-                      <div className="step-index-foot">
-                        <span className="step-index-duration">
-                          <Clock size={13} aria-hidden="true" />
-                          {localized.duration || step.duration}
-                        </span>
-                        <span className="step-index-arrow" aria-hidden="true">
-                          <ArrowRight size={15} />
-                        </span>
-                      </div>
+                  <li key={step.step}>
+                    <a href={`#stage-${step.step}`} className="step-rail-item">
+                      <span className="step-rail-node" aria-hidden="true">{step.step}</span>
+                      <span className="step-rail-title">{localized.title || step.title}</span>
+                      <span className="step-rail-duration">{localized.duration || step.duration}</span>
                     </a>
-                  </motion.li>
+                  </li>
                 );
               })}
             </ol>
