@@ -127,28 +127,7 @@ export function ProcessPage() {
           />
         </div>
       </section>
-      <section className={`section process-overview ${isBn ? 'is-bn' : ''}`}>
-        <div className="container">
-          <SectionHead title={isBn ? 'এক নজরে' : 'The six'} script={isBn ? 'কাজের ধাপ' : 'steps'} />
-          <nav aria-label={isBn ? 'কাজের ধাপ' : 'Project stages'}>
-            <ol className="step-index">
-              {processSteps.map((step) => {
-                const localized = isBn ? (processStepsBn[step.step] || step) : step;
-                return (
-                  <li key={step.step}>
-                    <a href={`#stage-${step.step}`} className="step-rail-item">
-                      <span className="step-rail-node" aria-hidden="true">{step.step}</span>
-                      <span className="step-rail-title">{localized.title || step.title}</span>
-                      <span className="step-rail-duration">{localized.duration || step.duration}</span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ol>
-          </nav>
-        </div>
-      </section>
-      <section className="section cream">
+      <section className="section">
         <div className="container">
           <SectionHead title={isBn ? 'প্রজেক্টের' : 'Project'} script={isBn ? 'সময়সূচি' : 'timeline'} />
           <div className="timeline">
@@ -185,7 +164,7 @@ export function ProcessPage() {
           </div>
         </div>
       </section>
-      <section className="section">
+      <section className="section cream">
         <div className="container" style={{ maxWidth: '860px' }}>
           <SectionHead
             title={isBn ? 'সাধারণ' : 'Common'}

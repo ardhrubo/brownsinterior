@@ -5,8 +5,8 @@ import re
 
 # 1. Hero slides at 960w, 1600w, 2200w with high visual fidelity WebP
 hero_sources = [
-    'cover/cover-1.jpeg',
-    'residential/living-marble-luxury-hall.jpg',
+    'office/matrix-event-workspace.jpg',
+    'residential/living-walnut-travertine-hall.jpg',
     'cover/cover-3.jpeg',
     'residential/living-dining-wine-chandelier.jpg',
     'cover/cover-2.jpeg',
@@ -14,6 +14,8 @@ hero_sources = [
 ]
 hero_output = Path('public/optimized/hero')
 hero_output.mkdir(parents=True, exist_ok=True)
+for old in hero_output.glob('slide-*.webp'):
+    old.unlink()
 
 for index, source in enumerate(hero_sources, 1):
     with Image.open(Path('public/portfolio') / source) as original:

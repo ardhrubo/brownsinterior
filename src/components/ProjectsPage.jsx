@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { projectsData } from '../data/projectsData';
 import { SectionHead } from './HomeSections';
@@ -67,21 +67,13 @@ export default function ProjectsPage() {
                   <Link to={`/project/${p.id}`} className="proj-card">
                     <img src={p.image} alt={p.title} loading="lazy" decoding="async" />
                     <div className="proj-info">
-                      <div className="proj-meta-row">
-                        <span className="proj-cat">{isBn ? (projectCategoryBn[p.category] || p.category) : p.category}</span>
-                        {p.area && <span className="proj-area-pill">{p.area}</span>}
+                      <div className="proj-info-text">
+                        <h3>{p.title}</h3>
+                        {p.location && <span className="proj-loc">{p.location}</span>}
                       </div>
-                      <h3>{p.title}</h3>
-                      <div className="proj-bottom-bar">
-                        {p.location && (
-                          <span className="proj-loc">
-                            <MapPin size={13} /> {p.location}
-                          </span>
-                        )}
-                        <span className="proj-explore-link">
-                          <ArrowUpRight size={16} aria-hidden="true" />
-                        </span>
-                      </div>
+                      <span className="proj-explore-link" aria-hidden="true">
+                        <ArrowUpRight size={17} />
+                      </span>
                     </div>
                   </Link>
                 </motion.div>

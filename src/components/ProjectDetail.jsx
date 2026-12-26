@@ -1,23 +1,35 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowUpRight, Calculator, Check, Phone } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Plus,
+  X,
+} from 'lucide-react';
 import { projectsData } from '../data/projectsData';
 import { projectCaseStudies } from '../data/projectCaseStudies';
 import { findServiceOrOption } from '../data/servicesData';
 import SEO from './SEO';
 import { SITE_URL } from '../lib/site-url';
 import NotFound from './NotFound';
+import './ProjectDetail.css';
 
-export default function ProjectDetail() {
-  const { id } = useParams();
-  const project = projectsData.find((p) => p.id === parseInt(id, 10));
-
-  if (!project) {
-    return <NotFound message="We could not find the interior project you requested." />;
-  }
+function ProjectDetailView({ project }) {
+  const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const study = projectCaseStudies[project.id] || null;
+  const gallery = project.gallery?.length ? project.gallery : [project.image];
+  const heroIsFirstInGallery = gallery[0] === project.image;
+  const secondaryGallery = heroIsFirstInGallery
+    ? gallery.slice(1).map((src, i) => ({ src, lightboxIdx: i + 1 }))
+    : gallery.map((src, i) => ({ src, lightboxIdx: i }));
+  const isOddSecondary = secondaryGallery.length % 2 === 1 && secondaryGallery.length > 1;
+
   const relatedServices = (study?.relatedServiceSlugs || [])
     .map((s) => findServiceOrOption(s)?.data)
     .filter(Boolean);
@@ -26,6 +38,18 @@ export default function ProjectDetail() {
   const projectImg = project.coverImage || project.image || '/og-image.jpg';
   const projectTitle = study?.seoTitle || `${project.title} — ${project.location}`;
   const projectDesc = study?.seoDescription || project.description;
+  const timelineShort = study?.timeline ? study.timeline.split('(')[0].trim() : project.year;
+
+  useEffect(() => {
+    if (lightboxIndex === null) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxIndex(null);
+      if (e.key === 'ArrowRight') setLightboxIndex((prev) => (prev + 1) % gallery.length);
+      if (e.key === 'ArrowLeft') setLightboxIndex((prev) => (prev - 1 + gallery.length) % gallery.length);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxIndex, gallery.length]);
 
   const projectSchemas = [
     {
@@ -50,8 +74,11 @@ export default function ProjectDetail() {
     },
   ];
 
+  const getCaption = (idx) =>
+    study?.galleryCaptions?.[idx] || `${project.title} — View ${idx + 1}`;
+
   return (
-    <main style={{ minHeight: '100vh' }}>
+    <main className="pd-main">
       <SEO
         title={projectTitle}
         description={projectDesc}
@@ -59,302 +86,282 @@ export default function ProjectDetail() {
         image={projectImg}
         schema={projectSchemas}
       />
-      <section className="section page-head-section">
+
+      {/* Minimal Editorial Header */}
+      <header className="pd-head">
         <div className="container">
-          <Link
-            to="/projects"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              marginBottom: '1.25rem',
-              color: 'var(--text-muted)',
-              textTransform: 'uppercase',
-              fontSize: '0.82rem',
-              letterSpacing: '1.5px',
-              fontWeight: '600',
-            }}
-          >
-            <ArrowLeft size={16} /> Back to All Projects
+          <Link to="/projects" className="pd-back">
+            <ArrowLeft size={14} /> Projects
           </Link>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            className="pd-header-row"
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <div style={{ marginBottom: '0.5rem' }}>
-              <span
-                style={{
-                  color: 'var(--gold-dark)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '2px',
-                  fontSize: '0.8rem',
-                  fontWeight: '700',
-                }}
-              >
-                {project.category}
-              </span>
-            </div>
-            <h1
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(1.85rem, 4.5vw, 3.2rem)',
-                color: '#1a1a1a',
-                marginBottom: 0,
-                lineHeight: '1.18',
-              }}
-            >
-              {project.title}
-            </h1>
+            <h1 className="pd-title">{project.title}</h1>
+            <p className="pd-eyebrow-meta">
+              {project.category} · {project.year}
+            </p>
           </motion.div>
+        </div>
+      </header>
+
+      {/* Unobstructed Hero Photo */}
+      <section className="pd-hero-section">
+        <div className="container">
+          <motion.button
+            type="button"
+            className="pd-hero-frame"
+            onClick={() => setLightboxIndex(0)}
+            aria-label={`Open full-screen photo of ${project.title}`}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.05 }}
+          >
+            <img
+              src={project.image}
+              alt={`${project.title} — ${project.category} in ${project.location}`}
+            />
+          </motion.button>
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: '3.25rem' }}>
+      {/* Airy Editorial Intro & Hairline Facts */}
+      <section className="pd-intro-section">
         <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-                gap: '1rem',
-                marginBottom: '2rem',
-                padding: '1.25rem 1.5rem',
-                background: '#ffffff',
-                borderRadius: '14px',
-                border: '1px solid #e5dfd8',
-              }}
-            >
-              <div>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.74rem', marginBottom: '0.25rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
-                  Client
-                </p>
-                <p style={{ fontWeight: '600', fontSize: '0.96rem' }}>{project.client}</p>
+          <div className="pd-intro-grid">
+            <p className="pd-lead">{project.description}</p>
+
+            <dl className="pd-facts">
+              <div className="pd-fact-row">
+                <dt>Client</dt>
+                <dd>{project.client || 'Private Client'}</dd>
               </div>
-              <div>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.74rem', marginBottom: '0.25rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
-                  Location
-                </p>
-                <p style={{ fontWeight: '600', fontSize: '0.96rem' }}>{project.location}</p>
+              <div className="pd-fact-row">
+                <dt>Location</dt>
+                <dd>{project.location || 'Dhaka'}</dd>
               </div>
               {project.area && (
-                <div>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.74rem', marginBottom: '0.25rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
-                    Area
-                  </p>
-                  <p style={{ fontWeight: '600', fontSize: '0.96rem' }}>{project.area}</p>
+                <div className="pd-fact-row">
+                  <dt>Area</dt>
+                  <dd>{project.area}</dd>
                 </div>
               )}
-              <div>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.74rem', marginBottom: '0.25rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
-                  Year
-                </p>
-                <p style={{ fontWeight: '600', fontSize: '0.96rem' }}>{project.year}</p>
+              <div className="pd-fact-row">
+                <dt>{study?.timeline ? 'Timeline' : 'Year'}</dt>
+                <dd>{timelineShort}</dd>
               </div>
-              {study?.timeline && (
-                <div>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.74rem', marginBottom: '0.25rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
-                    Timeline
-                  </p>
-                  <p style={{ fontWeight: '600', fontSize: '0.96rem' }}>{study.timeline}</p>
-                </div>
-              )}
-            </div>
-
-            <div style={{ marginBottom: '2.5rem' }}>
-              <img
-                src={project.image}
-                alt={`${project.title} — ${project.category} in ${project.location}`}
-                style={{
-                  width: '100%',
-                  height: 'auto',
-                  maxHeight: '64vh',
-                  objectFit: 'cover',
-                  borderRadius: '16px',
-                }}
-              />
-            </div>
-
-            <div style={{ maxWidth: '860px', margin: '0 auto 3rem auto' }}>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.35rem, 2.8vw, 1.85rem)', marginBottom: '0.85rem' }}>
-                Project Overview
-              </h2>
-              <p style={{ fontSize: '1.02rem', color: '#444', lineHeight: '1.8', marginBottom: '1.5rem' }}>
-                {project.description}
-              </p>
-
-              {study && (
-                <details key={project.id} className="project-notes">
-                  <summary>Design brief, materials and construction</summary>
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', marginBottom: '0.55rem' }}>
-                    Design Brief &amp; Site Context
-                  </h3>
-                  <p style={{ fontSize: '0.98rem', color: '#4a433d', lineHeight: '1.8', marginBottom: '1.5rem' }}>
-                    {study.brief}
-                  </p>
-
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', marginBottom: '0.55rem' }}>
-                    Architectural &amp; Engineering Execution
-                  </h3>
-                  <p style={{ fontSize: '0.98rem', color: '#4a433d', lineHeight: '1.8', marginBottom: '1.75rem' }}>
-                    {study.solution}
-                  </p>
-
-                  <div
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-                      gap: '1.25rem',
-                    }}
-                  >
-                    <div style={{ padding: '1.4rem', background: 'var(--cream, #f9f6f1)', borderRadius: '14px', border: '1px solid #e5dfd8' }}>
-                      <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.12rem', marginBottom: '0.85rem' }}>
-                        Materials &amp; Finishes Specified
-                      </h3>
-                      <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                        {study.materials.map((mat) => (
-                          <li key={mat} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', fontSize: '0.92rem', color: '#3f3934', lineHeight: '1.55' }}>
-                            <Check size={15} style={{ color: 'var(--gold-dark)', flexShrink: 0, marginTop: '3px' }} />
-                            <span>{mat}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div style={{ padding: '1.4rem', background: 'var(--cream, #f9f6f1)', borderRadius: '14px', border: '1px solid #e5dfd8' }}>
-                      <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.12rem', marginBottom: '0.85rem' }}>
-                        Key Delivery Highlights
-                      </h3>
-                      <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                        {study.highlights.map((hl) => (
-                          <li key={hl} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', fontSize: '0.92rem', color: '#3f3934', lineHeight: '1.55' }}>
-                            <Check size={15} style={{ color: 'var(--gold-dark)', flexShrink: 0, marginTop: '3px' }} />
-                            <span>{hl}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </details>
-              )}
-            </div>
-
-            <div style={{ marginBottom: '3rem' }}>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.35rem, 2.8vw, 1.85rem)', marginBottom: '1.25rem', textAlign: 'center' }}>
-                Project Gallery
-              </h2>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
-                {project.gallery.map((img, idx) => {
-                  const caption = study?.galleryCaptions?.[idx] || `${project.title} — View ${idx + 1}`;
-                  return (
-                    <figure key={idx} style={{ margin: 0 }}>
-                      <img
-                        src={img}
-                        alt={caption}
-                        loading="lazy"
-                        decoding="async"
-                        style={{
-                          width: '100%',
-                          height: '250px',
-                          objectFit: 'cover',
-                          borderRadius: '14px',
-                          display: 'block',
-                        }}
-                      />
-                      <figcaption style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '0.5rem', lineHeight: '1.5' }}>
-                        {caption}
-                      </figcaption>
-                    </figure>
-                  );
-                })}
-              </div>
-            </div>
-
-            {relatedServices.length > 0 && (
-              <div style={{ maxWidth: '860px', margin: '0 auto 2.5rem auto', textAlign: 'center' }}>
-                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', marginBottom: '0.9rem' }}>
-                  Services Behind This Project
-                </h2>
-                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.65rem' }}>
-                  {relatedServices.map((srv) => (
-                    <Link
-                      key={srv.slug}
-                      to={`/services/${srv.slug}`}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.35rem',
-                        padding: '0.55rem 1rem',
-                        borderRadius: '999px',
-                        background: 'var(--cream, #f9f6f1)',
-                        border: '1px solid #e5dfd8',
-                        color: 'var(--text-color)',
-                        fontSize: '0.88rem',
-                        fontWeight: '500',
-                      }}
-                    >
-                      {srv.title} <ArrowUpRight size={14} />
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '0.9rem', flexWrap: 'wrap', marginBottom: '3.5rem' }}>
-              <Link to="/cost-estimator" className="pill-btn dark">
-                <Calculator size={16} /> Estimate Similar Cost
-              </Link>
-              <Link to="/contact" className="pill-btn">
-                <Phone size={16} /> Book Free Consultation
-              </Link>
-            </div>
-
-            <div style={{ borderTop: '1px solid #e5dfd8', paddingTop: '2.5rem' }}>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.45rem', marginBottom: '1.25rem', textAlign: 'center' }}>
-                Explore More Completed Projects
-              </h2>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.15rem' }}>
-                {otherProjects.map((other) => (
-                  <Link
-                    key={other.id}
-                    to={`/project/${other.id}`}
-                    style={{
-                      display: 'block',
-                      borderRadius: '14px',
-                      overflow: 'hidden',
-                      border: '1px solid #e5dfd8',
-                      background: '#ffffff',
-                      color: 'inherit',
-                    }}
-                  >
-                    <img
-                      src={other.image}
-                      alt={`${other.title} in ${other.location}`}
-                      loading="lazy"
-                      decoding="async"
-                      style={{ width: '100%', height: '170px', objectFit: 'cover', display: 'block' }}
-                    />
-                    <div style={{ padding: '1rem' }}>
-                      <div style={{ fontSize: '0.75rem', color: 'var(--gold-dark)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.25rem' }}>
-                        {other.category} · {other.area}
-                      </div>
-                      <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.08rem', margin: '0 0 0.25rem' }}>
-                        {other.title}
-                      </h3>
-                      <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>{other.location}</div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+            </dl>
+          </div>
         </div>
       </section>
+
+      {/* Uncluttered Visual Gallery */}
+      {secondaryGallery.length > 0 && (
+        <section className="pd-gallery-section" aria-label="Project gallery">
+          <div className="container">
+            <div className="pd-gallery-grid">
+              {secondaryGallery.map(({ src, lightboxIdx }, idx) => (
+                <button
+                  key={`${src}-${lightboxIdx}`}
+                  type="button"
+                  className={`pd-gallery-item ${isOddSecondary && idx === 0 ? 'is-wide' : ''}`}
+                  onClick={() => setLightboxIndex(lightboxIdx)}
+                  aria-label={`View photo ${lightboxIdx + 1}: ${getCaption(lightboxIdx)}`}
+                >
+                  <img src={src} alt={getCaption(lightboxIdx)} loading="lazy" decoding="async" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Single Collapsed Specifications & Notes Drawer */}
+      {study && (
+        <section className="pd-notes-section">
+          <div className="container">
+            <details className="pd-drawer">
+              <summary>
+                <span>Project specifications &amp; design notes</span>
+                <Plus size={18} className="pd-drawer-icon" aria-hidden="true" />
+              </summary>
+
+              <div className="pd-drawer-body">
+                {study.brief && (
+                  <div className="pd-drawer-block">
+                    <h3 className="pd-drawer-label">The Brief</h3>
+                    <p>{study.brief}</p>
+                  </div>
+                )}
+
+                {study.solution && (
+                  <div className="pd-drawer-block">
+                    <h3 className="pd-drawer-label">Execution</h3>
+                    <p>{study.solution}</p>
+                  </div>
+                )}
+
+                {(study.materials?.length > 0 || study.highlights?.length > 0) && (
+                  <div className="pd-drawer-cols">
+                    {study.materials?.length > 0 && (
+                      <div>
+                        <h3 className="pd-drawer-label">Materials</h3>
+                        <ul className="pd-drawer-list">
+                          {study.materials.map((mat) => (
+                            <li key={mat}>
+                              <Check size={14} aria-hidden="true" />
+                              <span>{mat}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {study.highlights?.length > 0 && (
+                      <div>
+                        <h3 className="pd-drawer-label">Highlights</h3>
+                        <ul className="pd-drawer-list">
+                          {study.highlights.map((hl) => (
+                            <li key={hl}>
+                              <Check size={14} aria-hidden="true" />
+                              <span>{hl}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {relatedServices.length > 0 && (
+                  <div>
+                    <h3 className="pd-drawer-label">Services</h3>
+                    <div className="pd-service-links">
+                      {relatedServices.map((srv) => (
+                        <Link key={srv.slug} to={`/services/${srv.slug}`} className="pd-service-link">
+                          {srv.title} <ArrowUpRight size={13} aria-hidden="true" />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </details>
+          </div>
+        </section>
+      )}
+
+      {/* Quiet Consultation Strip & Related Projects */}
+      <section className="pd-footer-section">
+        <div className="container">
+          <div className="pd-cta-strip">
+            <h2 className="pd-section-title">Planning a similar space?</h2>
+            <div className="pd-cta-actions">
+              <Link to="/contact" className="pill-btn">
+                Book Consultation
+              </Link>
+              <Link to="/cost-estimator" className="pd-text-link">
+                Estimate Cost <ArrowRight size={15} />
+              </Link>
+            </div>
+          </div>
+
+          <div className="pd-related-head">
+            <h2 className="pd-section-title">More Projects</h2>
+          </div>
+
+          <div className="pd-related-grid">
+            {otherProjects.map((other) => (
+              <Link key={other.id} to={`/project/${other.id}`} className="pd-related-card">
+                <img
+                  src={other.image}
+                  alt={`${other.title} in ${other.location}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="pd-related-overlay">
+                  <div>
+                    <h3>{other.title}</h3>
+                    {other.location && <span className="pd-related-loc">{other.location}</span>}
+                  </div>
+                  <span className="pd-related-arrow" aria-hidden="true">
+                    <ArrowUpRight size={16} />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Fullscreen Lightbox */}
+      {lightboxIndex !== null && (
+        <div
+          className="pd-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Project gallery lightbox"
+          onClick={() => setLightboxIndex(null)}
+        >
+          <span className="pd-lightbox-counter">
+            {lightboxIndex + 1} / {gallery.length}
+          </span>
+          <button
+            type="button"
+            className="pd-lightbox-close"
+            onClick={() => setLightboxIndex(null)}
+            aria-label="Close gallery"
+          >
+            <X size={20} />
+          </button>
+
+          <div className="pd-lightbox-stage" onClick={(e) => e.stopPropagation()}>
+            {gallery.length > 1 && (
+              <button
+                type="button"
+                className="pd-lightbox-nav prev"
+                onClick={() => setLightboxIndex((prev) => (prev - 1 + gallery.length) % gallery.length)}
+                aria-label="Previous photo"
+              >
+                <ChevronLeft size={22} />
+              </button>
+            )}
+            <img
+              src={gallery[lightboxIndex]}
+              alt={getCaption(lightboxIndex)}
+              className="pd-lightbox-img"
+            />
+            {gallery.length > 1 && (
+              <button
+                type="button"
+                className="pd-lightbox-nav next"
+                onClick={() => setLightboxIndex((prev) => (prev + 1) % gallery.length)}
+                aria-label="Next photo"
+              >
+                <ChevronRight size={22} />
+              </button>
+            )}
+          </div>
+
+          <p className="pd-lightbox-caption" onClick={(e) => e.stopPropagation()}>
+            {getCaption(lightboxIndex)}
+          </p>
+        </div>
+      )}
     </main>
   );
+}
+
+export default function ProjectDetail() {
+  const { id } = useParams();
+  const project = projectsData.find((p) => p.id === parseInt(id, 10));
+
+  if (!project) {
+    return <NotFound message="We could not find the interior project you requested." />;
+  }
+
+  return <ProjectDetailView key={project.id} project={project} />;
 }

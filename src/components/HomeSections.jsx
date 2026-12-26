@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useInView, animate } from 'framer-motion';
 import {
   FolderOpen, Phone, ArrowRight, ArrowUpRight, Star, Quote,
-  ChevronLeft, ChevronRight, Calculator, MapPin, UserRound,
+  ChevronLeft, ChevronRight, Calculator, UserRound,
   Compass, LayoutGrid, Layers, ClipboardList, Hammer, KeyRound
 } from 'lucide-react';
 import { servicesData } from '../data/servicesData';
@@ -47,7 +47,7 @@ const slides = [
     index: 1,
     img: '/optimized/hero/slide-1-1600.webp',
     srcSet: '/optimized/hero/slide-1-960.webp 960w, /optimized/hero/slide-1-1600.webp 1600w, /optimized/hero/slide-1-2200.webp 2200w',
-    label: 'Luxury Residential Interior',
+    label: 'Modern Corporate Office Interior',
   },
   {
     index: 2,
@@ -318,21 +318,13 @@ export function FeaturedProjects({ limit = 5 }) {
                 <Link to={`/project/${p.id}`} className="proj-card">
                   <img src={p.image} alt={p.title} loading="lazy" decoding="async" />
                   <div className="proj-info">
-                    <div className="proj-meta-row">
-                      <span className="proj-cat">{isBn ? (projectCategoryBn[p.category] || p.category) : p.category}</span>
-                      {p.area && <span className="proj-area-pill">{p.area}</span>}
+                    <div className="proj-info-text">
+                      <h3>{p.title}</h3>
+                      {p.location && <span className="proj-loc">{p.location}</span>}
                     </div>
-                    <h3>{p.title}</h3>
-                    <div className="proj-bottom-bar">
-                      {p.location && (
-                        <span className="proj-loc">
-                          <MapPin size={13} /> {p.location}
-                        </span>
-                      )}
-                      <span className="proj-explore-link">
-                        <ArrowUpRight size={16} aria-hidden="true" />
-                      </span>
-                    </div>
+                    <span className="proj-explore-link" aria-hidden="true">
+                      <ArrowUpRight size={17} />
+                    </span>
                   </div>
                 </Link>
               </motion.div>
@@ -444,7 +436,7 @@ export function TransformationShowcase() {
             >
               {/* AFTER (Finished Turnkey Space - Base Layer) */}
               <img
-                src="/portfolio/residential/living-marble-luxury-hall.webp"
+                src="/portfolio/residential/living-walnut-travertine-hall.webp"
                 alt="Completed Brown's Interior Modern Dhaka Living Room"
                 className="trans-img trans-after-img"
                 loading="lazy"

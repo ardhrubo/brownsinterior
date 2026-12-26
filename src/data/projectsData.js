@@ -3,19 +3,18 @@ export const projectsData = [
     id: 1,
     title: 'Gulshan Duplex Penthouse',
     category: 'Residential Interior',
-    image: '/portfolio/residential/living-marble-luxury-hall.webp',
-    coverImage: '/portfolio/residential/living-marble-luxury-hall.webp',
+    image: '/portfolio/residential/living-panoramic-library.webp',
+    coverImage: '/portfolio/residential/living-panoramic-library.webp',
     description: 'A luxurious penthouse design focusing on Italian marble flooring, panoramic views, warm walnut millwork, open-plan living with custom furniture curation and smart-home lighting.',
     client: 'Private Residence',
     location: 'Gulshan-2, Dhaka',
     area: '4,400 sq ft',
     year: '2025',
     gallery: [
-      '/portfolio/residential/living-marble-luxury-hall.webp',
+      '/portfolio/residential/living-panoramic-library.webp',
       '/portfolio/residential/bedroom-dark-luxury-suite.webp',
       '/portfolio/residential/living-dining-wine-chandelier.webp',
       '/portfolio/residential/bedroom-bay-window-suite.webp',
-      '/portfolio/residential/living-panoramic-library.webp',
       '/portfolio/residential/living-dining-neoclassical.webp'
     ]
   },

@@ -13,6 +13,8 @@ import { submitInquiry, NOTIFICATION_EMAIL } from '../lib/supabase';
 import { useLanguage } from '../context/LanguageContext';
 import './Contact.css';
 
+const StudioMap = React.lazy(() => import('./StudioMap'));
+
 const initialForm = {
   name: '',
   email: '',
@@ -351,6 +353,16 @@ export default function Contact({ showHero = true, cream = false }) {
           </div>
         </div>
       </section>
+
+      {showHero && (
+        <section className="contact-map-section" aria-labelledby="studio-map-heading">
+          <div className="container">
+            <React.Suspense fallback={<div className="studio-map-skeleton" />}>
+              <StudioMap />
+            </React.Suspense>
+          </div>
+        </section>
+      )}
     </>
   );
 }

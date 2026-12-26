@@ -55,7 +55,7 @@ export const servicesData = [
           '/portfolio/interior/kitchen-main.webp',
           '/portfolio/interior/kitchen-semi-open.webp',
           '/portfolio/interior/modern-kitchen.webp',
-          '/portfolio/residential/living-marble-luxury-hall.webp',
+          '/portfolio/residential/living-walnut-travertine-hall.webp',
           '/portfolio/residential/living-panoramic-library.webp',
           '/portfolio/interior/living-room.webp',
           '/portfolio/interior/living-marble-luxury.webp',
@@ -167,7 +167,7 @@ export const servicesData = [
       }
     ],
     gallery: [
-      '/portfolio/residential/living-marble-luxury-hall.webp',
+      '/portfolio/residential/living-walnut-travertine-hall.webp',
       '/portfolio/office/office-conference-smartboard.webp',
       '/portfolio/interior/master-bedroom-client-fav.webp',
       '/portfolio/office/office-floor-reception-hub.webp'
@@ -928,7 +928,7 @@ export const servicesData = [
         slug: '2d-drawings-3d-visualization',
         title: '2D Drawings & 3D Visualization',
         tagline: 'Experience your space in photorealistic 4K before building.',
-        image: '/portfolio/residential/living-marble-luxury-hall.webp',
+        image: '/portfolio/residential/living-walnut-travertine-hall.webp',
         desc: 'Studio-grade 3D rendering, virtual walkthroughs, and complete CAD drafting packages.',
         specs: [
           { label: 'Output', value: '4K Renders + AutoCAD DWG' },
@@ -943,7 +943,7 @@ export const servicesData = [
           'Interactive 360° panorama links for mobile viewing'
         ],
         gallery: [
-          '/portfolio/residential/living-marble-luxury-hall.webp',
+          '/portfolio/residential/living-walnut-travertine-hall.webp',
           '/portfolio/residential/bedroom-dark-luxury-suite.webp',
           '/portfolio/office/office-conference-smartboard.webp'
         ],
@@ -974,7 +974,7 @@ export const servicesData = [
         gallery: [
           '/portfolio/residential/living-dining-wine-chandelier.webp',
           '/portfolio/residential/bedroom-bay-window-suite.webp',
-          '/portfolio/residential/living-marble-luxury-hall.webp'
+          '/portfolio/residential/living-walnut-travertine-hall.webp'
         ],
         galleryLabels: [
           'Architectural Tray Ceiling & Crystal Chandelier',
@@ -1010,7 +1010,7 @@ export const servicesData = [
         slug: 'turnkey-interior-solutions',
         title: 'Turnkey Interior Solutions',
         tagline: 'From bare concrete shell to move-in ready handover.',
-        image: '/portfolio/residential/living-marble-luxury-hall.webp',
+        image: '/portfolio/residential/living-walnut-travertine-hall.webp',
         desc: 'One team, one contract, zero stress — we handle design, materials, build, curtains, and deep cleaning.',
         specs: [
           { label: 'Model', value: 'Single-Window Turnkey' },
@@ -1025,7 +1025,7 @@ export const servicesData = [
           'Final styling, soft furnishings & deep cleaning'
         ],
         gallery: [
-          '/portfolio/residential/living-marble-luxury-hall.webp',
+          '/portfolio/residential/living-walnut-travertine-hall.webp',
           '/portfolio/residential/living-dining-wine-chandelier.webp',
           '/portfolio/office/office-floor-reception-hub.webp'
         ],
@@ -1055,7 +1055,7 @@ export const servicesData = [
         ],
         gallery: [
           '/portfolio/office/office-floor-reception-hub.webp',
-          '/portfolio/residential/living-marble-luxury-hall.webp',
+          '/portfolio/residential/living-walnut-travertine-hall.webp',
           '/portfolio/office/office-meeting-suite.webp'
         ],
         galleryLabels: [
@@ -1066,7 +1066,7 @@ export const servicesData = [
       }
     ],
     gallery: [
-      '/portfolio/residential/living-marble-luxury-hall.webp',
+      '/portfolio/residential/living-walnut-travertine-hall.webp',
       '/portfolio/residential/living-dining-wine-chandelier.webp',
       '/portfolio/office/office-floor-reception-hub.webp'
     ],

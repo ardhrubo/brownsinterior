@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import './Hero.css';
 
 const backgrounds = [
-  '/portfolio/residential/living-marble-luxury-hall.webp', // Grand Marble Living Suite
+  '/portfolio/residential/living-walnut-travertine-hall.webp', // Grand Marble Living Suite
   '/portfolio/residential/living-dining-wine-chandelier.webp', // Luxury Dining & Wine Cellar
   '/portfolio/interior/master-bedroom-client-fav.webp', // Master Bedroom Suite
   '/portfolio/office/office-conference-smartboard.webp', // Executive Commercial Boardroom

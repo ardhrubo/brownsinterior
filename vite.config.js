@@ -27,6 +27,7 @@ export default defineConfig(async ({ mode, command }) => {
         manualChunks(id) {
           if (id.includes('node_modules')) {
             if (id.includes('three') || id.includes('@react-three')) return 'vendor-three';
+            if (id.includes('leaflet')) return 'vendor-leaflet';
             if (id.includes('@supabase')) return 'vendor-supabase';
             if (id.includes('framer-motion')) return 'vendor-motion';
             if (id.includes('lucide-react') || id.includes('react-icons')) return 'vendor-icons';

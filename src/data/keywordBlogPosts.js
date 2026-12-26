@@ -550,7 +550,7 @@ export const keywordBlogPosts = [
           'For existing developer duplex penthouses—like our [4,400 sq ft Gulshan Duplex Penthouse](/project/1)—you focus purely on turnkey interior, HVAC concealment, custom cabinetry, and bespoke lighting.',
         ],
         inlineImage: {
-          src: '/portfolio/residential/living-marble-luxury-hall.webp',
+          src: '/portfolio/residential/living-walnut-travertine-hall.webp',
           alt: 'Luxury duplex living hall with Italian marble flooring and warm walnut paneling in Dhaka',
           caption: 'Seamless formal entertaining axis in a Gulshan-2 duplex residence delivered by Brown’s Interiors.',
         },
