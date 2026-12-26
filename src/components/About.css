@@ -524,3 +524,46 @@
     padding: 2rem;
   }
 }
+
+@media (max-width: 640px) {
+  .about-section,
+  .about-section.about-compact {
+    padding: 2.5rem 0 2.25rem;
+  }
+
+  .about-grid {
+    gap: 1.65rem;
+  }
+
+  .about-image-wrapper,
+  .about-image-wrapper img {
+    border-radius: 16px;
+  }
+
+  .about-image-wrapper img {
+    height: 235px;
+  }
+
+  .experience-badge {
+    right: 10px;
+    bottom: 10px;
+    padding: 0.65rem 0.95rem;
+    border-radius: 12px;
+    border-width: 2px;
+  }
+
+  .experience-badge .years {
+    font-size: 1.55rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .experience-badge .text {
+    font-size: 0.6rem;
+    letter-spacing: 1.2px;
+  }
+
+  .about-description {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+}
