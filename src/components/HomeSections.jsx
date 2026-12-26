@@ -53,31 +53,31 @@ const slides = [
     index: 2,
     img: '/optimized/hero/slide-2-1600.webp',
     srcSet: '/optimized/hero/slide-2-960.webp 960w, /optimized/hero/slide-2-1600.webp 1600w, /optimized/hero/slide-2-2200.webp 2200w',
-    label: 'Modern Interior Design',
+    label: 'Luxury Master Bedroom Suite',
   },
   {
     index: 3,
     img: '/optimized/hero/slide-3-1600.webp',
     srcSet: '/optimized/hero/slide-3-960.webp 960w, /optimized/hero/slide-3-1600.webp 1600w, /optimized/hero/slide-3-2200.webp 2200w',
-    label: 'Bespoke Living Spaces',
+    label: 'Modern Turnkey Residence',
   },
   {
     index: 4,
     img: '/optimized/hero/slide-4-1600.webp',
     srcSet: '/optimized/hero/slide-4-960.webp 960w, /optimized/hero/slide-4-1600.webp 1600w, /optimized/hero/slide-4-2200.webp 2200w',
-    label: 'Contemporary Dining & Living',
+    label: 'Bespoke Bedroom & Study Design',
   },
   {
     index: 5,
     img: '/optimized/hero/slide-5-1600.webp',
     srcSet: '/optimized/hero/slide-5-960.webp 960w, /optimized/hero/slide-5-1600.webp 1600w, /optimized/hero/slide-5-2200.webp 2200w',
-    label: 'Visionary Architecture',
+    label: 'Executive Office Suite Design',
   },
   {
     index: 6,
     img: '/optimized/hero/slide-6-1600.webp',
     srcSet: '/optimized/hero/slide-6-960.webp 960w, /optimized/hero/slide-6-1600.webp 1600w, /optimized/hero/slide-6-2200.webp 2200w',
-    label: 'Modern Turnkey Residence',
+    label: 'Custom Kids & Teen Bedroom',
   },
 ];
 
@@ -156,7 +156,9 @@ export function HomeHero() {
               <em className="hero-trust">Trusted Service</em>
             </h1>
             <p>
-              Complete Interior &amp; Exterior Design and Execution Services Across Bangladesh.
+              Complete Interior &amp; Exterior Design and Execution{' '}
+              <br className="hero-sub-mobile-br" />
+              Services Across Bangladesh.
             </p>
             <div className="h-hero-ctas">
               <Link to="/projects" className="pill-btn glass" id="hero-view-projects"><FolderOpen size={16} /> Explore Interiors</Link>
@@ -347,15 +349,15 @@ const roomHotspots = [
   {
     id: 'millwork',
     num: '01',
-    x: '25%',
-    y: '45%',
-    title: 'Fluted Walnut Joinery',
-    finish: 'American Walnut · Acoustic Slat',
+    x: '17%',
+    y: '46%',
+    title: 'Bespoke Wood & Glass Joinery',
+    finish: 'Veneer Millwork · Backlit Shelving',
   },
   {
     id: 'lighting',
     num: '02',
-    x: '56%',
+    x: '68%',
     y: '22%',
     title: 'Warm Cove Lighting',
     finish: '2700K Dimmable Recessed LED',
@@ -363,10 +365,10 @@ const roomHotspots = [
   {
     id: 'stone',
     num: '03',
-    x: '64%',
-    y: '72%',
-    title: 'Travertine & Brass',
-    finish: 'Honed Stone · Brushed Brass',
+    x: '61%',
+    y: '78%',
+    title: 'Marble & Brushed Brass',
+    finish: 'Natural Stone · Brushed Brass',
   },
 ];
 
@@ -436,7 +438,7 @@ export function TransformationShowcase() {
             >
               {/* AFTER (Finished Turnkey Space - Base Layer) */}
               <img
-                src="/portfolio/residential/living-walnut-travertine-hall.webp"
+                src="/portfolio/interior/living-room.webp"
                 alt="Completed Brown's Interior Modern Dhaka Living Room"
                 className="trans-img trans-after-img"
                 loading="lazy"
@@ -450,8 +452,8 @@ export function TransformationShowcase() {
                 style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
               >
                 <img
-                  src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&fm=webp&q=70&w=900"
-                  alt="Raw bare shell room before interior work"
+                  src="/portfolio/interior/living-room-before-raw.webp"
+                  alt="Raw bare shell Dhaka living room before interior work"
                   className="trans-img trans-before-img"
                   loading="lazy"
                   decoding="async"

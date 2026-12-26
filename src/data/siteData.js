@@ -132,7 +132,7 @@ export const blogPreviews = [
     "bnDate": "১৫ নভেম্বর, ২০২৬",
     "readTime": "11 min read",
     "bnReadTime": "১১ মিনিট পাঠ",
-    "image": "/portfolio/residential/living-walnut-travertine-hall.webp",
+    "image": "/portfolio/office/matrix-event-reception-office.webp",
     "excerpt": "A side-by-side look at Bangladesh’s leading interior design studios, engineering standards, and per-sq-ft project costs.",
     "bnExcerpt": "বাংলাদেশের শীর্ষ ইন্টেরিয়র ডিজাইন প্রতিষ্ঠানগুলোর কাজের মান, ইঞ্জিনিয়ারিং দক্ষতা ও খরচের তুলনামূলক গাইড।"
   },
@@ -174,7 +174,7 @@ export const blogPreviews = [
     "bnDate": "২৪ অক্টোবর, ২০২৬",
     "readTime": "6 min read",
     "bnReadTime": "৬ মিনিট পাঠ",
-    "image": "/portfolio/residential/living-walnut-travertine-hall.webp",
+    "image": "/portfolio/residential/warm-luxe-bedroom-retreat.webp",
     "excerpt": "Written BOQ pricing, factory-grade finishing, and on-time key handover for families and businesses across Bangladesh.",
     "bnExcerpt": "লিখিত বাজেট, নিজস্ব কারখানার ফিনিশিং এবং নির্দিষ্ট সময়ে চাবি হস্তান্তরের কারণে আমাদের ওপর ক্লায়েন্টদের আস্থা।"
   },
@@ -244,7 +244,7 @@ export const blogPreviews = [
     "bnDate": "৩০ আগস্ট, ২০২৬",
     "readTime": "7 min read",
     "bnReadTime": "৭ মিনিট পাঠ",
-    "image": "/portfolio/residential/living-walnut-travertine-hall.webp",
+    "image": "/portfolio/residential/cozy-olive-bedroom-retreat.webp",
     "excerpt": "Before asking for a quote, list what each room needs. Here is how to think through furniture, materials, and the costs that are easy to miss.",
     "bnExcerpt": "কোন ঘরে কী কাজ দরকার, আসবাব আর উপকরণে কতটা রাখবেন, কোন খরচগুলো সহজে চোখ এড়ায়—বাজেট করার আগে এগুলো গুছিয়ে নিন।"
   }

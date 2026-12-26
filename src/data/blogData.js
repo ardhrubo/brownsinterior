@@ -23,7 +23,7 @@ export const blogPosts = [
     date: 'Nov 15, 2026',
     publishDateISO: '2026-11-15T14:00:00+06:00',
     readTime: '11 min read',
-    image: '/portfolio/residential/living-walnut-travertine-hall.webp',
+    image: '/portfolio/office/matrix-event-reception-office.webp',
     imageCaption:
       'Luxury residential interior in Dhaka designed and executed turnkey by the Brown’s Interiors team.',
     author: {
@@ -900,7 +900,7 @@ export const blogPosts = [
           text: 'Contacting our studio **2–3 months before flat handover or office lease start** lets you lock BOQ pricing, reserve craftsmanship slots, and complete electrical/false ceiling changes before moving furniture in.',
         },
         inlineImage: {
-          src: '/portfolio/residential/living-walnut-travertine-hall.webp',
+          src: '/portfolio/residential/warm-luxe-bedroom-retreat.webp',
           alt: 'Completed turnkey luxury living hall delivered on schedule in Dhaka',
           caption: 'Handover-ready turnkey interiors crafted with verified materials, layered lighting, and 1-year warranty assurance.',
         },
@@ -1124,7 +1124,7 @@ export const blogPosts = [
             text: 'ফ্ল্যাট হস্তান্তরের বা অফিস শুরুর **২–৩ মাস আগে** যোগাযোগ করলে ফিনিশিং ও ইলেকট্রিক্যাল কাজগুলো ঝামেলাহীনভাবে গুছিয়ে নেওয়া যায়।',
           },
           inlineImage: {
-            src: '/portfolio/residential/living-walnut-travertine-hall.webp',
+            src: '/portfolio/residential/warm-luxe-bedroom-retreat.webp',
             alt: 'সময়মতো হস্তান্তরকৃত আধুনিক লিভিং হল',
             caption: 'যাচাইকৃত ম্যাটেরিয়াল ও ১ বছরের ওয়ারেন্টিসহ হস্তান্তর-প্রস্তুত লিভিং স্পেস।',
           },
@@ -1361,7 +1361,7 @@ export const blogPosts = [
           text: 'Even before flat handover, sharing your developer CAD/PDF plan allows our team to optimize electrical points and kitchen layouts early, saving costly demolition later.',
         },
         inlineImage: {
-          src: '/portfolio/residential/living-walnut-travertine-hall.webp',
+          src: '/portfolio/residential/warm-luxe-bedroom-retreat.webp',
           alt: 'Completed luxury apartment living hall designed and executed in Dhaka',
           caption: 'From initial floor-plan review to final chandelier handover, designed, engineered, and built by Brown’s Interiors.',
         },
@@ -1559,7 +1559,7 @@ export const blogPosts = [
             text: 'ফ্ল্যাট হস্তান্তরের আগেই ডেভেলপারের CAD বা PDF প্ল্যান শেয়ার করলে ইলেকট্রিক্যাল পয়েন্ট ও কিচেন লেআউট আগেই ঠিক করে নেওয়া যায়, এতে পরবর্তীতে ভাঙাভাঙির খরচ বাঁচে।',
           },
           inlineImage: {
-            src: '/portfolio/residential/living-walnut-travertine-hall.webp',
+            src: '/portfolio/residential/warm-luxe-bedroom-retreat.webp',
             alt: 'ঢাকায় হস্তান্তরকৃত সম্পূর্ণ আধুনিক লিভিং হল',
             caption: 'ফ্লোর প্ল্যান পর্যালোচনা থেকে শুরু করে চূড়ান্ত হস্তান্তর পর্যন্ত সব কাজ একই টিমের হাতে।',
           },
@@ -1632,7 +1632,7 @@ export const blogPosts = [
     date: 'Oct 24, 2026',
     publishDateISO: '2026-10-24T12:00:00+06:00',
     readTime: '6 min read',
-    image: '/portfolio/residential/living-walnut-travertine-hall.webp',
+    image: '/portfolio/residential/warm-luxe-bedroom-retreat.webp',
     imageCaption: 'Modern living hall designed and executed turnkey by Brown’s Interiors: zero compromise between approved 3D views and finished reality.',
     author: {
       name: 'Engr. Aslam Sheikh',
@@ -3066,7 +3066,7 @@ export const blogPosts = [
           text: 'In rooms with ceiling heights under 9.5 feet, never drop the central ceiling. Keep the main ceiling exposed at full height and create a shallow 4-inch perimeter cove around the room borders. This delivers the luxury cove glow without sacrificing vertical headroom.'
         },
         inlineImage: {
-          src: '/portfolio/residential/living-walnut-travertine-hall.webp',
+          src: '/portfolio/residential/warm-luxe-bedroom-retreat.webp',
           alt: 'Luxury living hall with layered false ceiling cove lighting and marble wall in Dhaka',
           caption: 'Multi-layer architectural lighting combining concealed perimeter coves, magnetic tracks, and warm spotlights in a modern Dhaka living hall.'
         },
@@ -3107,7 +3107,7 @@ export const blogPosts = [
       title: 'Walkthrough: Transforming a 1,200 Sq Ft Compact Dhaka Apartment',
       subtitle: 'Watch how Engr. Aslam Sheikh and the Brown’s Interior engineering team engineered custom vertical cabinetry, fluted glass zoning, and warm layered lighting.',
       videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ', // or placeholder embed
-      previewImage: '/portfolio/residential/living-walnut-travertine-hall.webp',
+      previewImage: '/portfolio/residential/warm-luxe-bedroom-retreat.webp',
       duration: '4:30 min',
       highlights: [
         'Custom hydraulic lift-up bed storage demonstration',
@@ -3321,7 +3321,7 @@ export const blogPosts = [
             text: 'ছাদের উচ্চতা ৯.৫ ফুটের কম হলে মাঝখানের পুরো ছাদ নিচে নামাবেন না; শুধু চারপাশের কিনারায় পেরিমিটার কোভ সিলিং করুন।'
           },
           inlineImage: {
-            src: '/portfolio/residential/living-walnut-travertine-hall.webp',
+            src: '/portfolio/residential/warm-luxe-bedroom-retreat.webp',
             alt: 'লেয়ার্ড সিলিং কোভ লাইটিং ও মার্বেল ওয়ালসহ আধুনিক লিভিং হল',
             caption: 'লুকানো পেরিমিটার কোভ, ম্যাগনেটিক ট্র্যাক এবং ওয়ার্ম স্পটলাইটের সমন্বয়ে উজ্জ্বল লিভিং রুম।'
           },
@@ -3360,7 +3360,7 @@ export const blogPosts = [
         title: 'ভিডিও ট্যুর: ১,২০০ বর্গফুটের একটি ঢাকা ফ্ল্যাটের রূপান্তর',
         subtitle: 'দেখুন কীভাবে ইঞ্জিনিয়ার আসলাম শেখের টিম কাস্টম স্টোরেজ, ফ্লুটেড গ্লাস পার্টিশন ও ওয়ার্ম লাইটিং দিয়ে একটি ফ্ল্যাট সাজিয়ে তুলেছেন।',
         videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-        previewImage: '/portfolio/residential/living-walnut-travertine-hall.webp',
+        previewImage: '/portfolio/residential/warm-luxe-bedroom-retreat.webp',
         duration: '৪:৩০ মিনিট',
         highlights: [
           'হাইড্রোলিক স্টোরেজ বেডের ব্যবহারিক সুবিধা',
@@ -3919,7 +3919,7 @@ export const blogPosts = [
   "date": "Aug 30, 2026",
   "publishDateISO": "2026-08-30T09:00:00+06:00",
   "readTime": "7 min read",
-  "image": "/portfolio/residential/living-walnut-travertine-hall.webp",
+  "image": "/portfolio/residential/cozy-olive-bedroom-retreat.webp",
   "imageCaption": "Living-room design from the Brown’s Interior portfolio, with integrated lighting, wall finishes, and custom furniture.",
   "author": {
     "name": "Engr. Aslam Sheikh",
@@ -4001,7 +4001,7 @@ export const blogPosts = [
         "text": "Use the [cost estimator](/cost-estimator) to explore these planning bands, then request a measured BOQ before approving expenditure."
       },
       "inlineImage": {
-        "src": "/portfolio/residential/living-walnut-travertine-hall.webp",
+        "src": "/portfolio/residential/warm-luxe-bedroom-retreat.webp",
         "alt": "Living-room interior with a marble-effect feature wall and layered lighting.",
         "caption": "Living-room interior with a marble-effect feature wall and layered lighting."
       },
@@ -4245,7 +4245,7 @@ export const blogPosts = [
           "text": "আমাদের [কস্ট এস্টিমেটর](/cost-estimator) দিয়ে সম্ভাব্য বাজেট দেখে নিয়ে তারপর মাপজোখ করা বিস্তারিত লিখিত BOQ চাইবেন।"
         },
         "inlineImage": {
-          "src": "/portfolio/residential/living-walnut-travertine-hall.webp",
+          "src": "/portfolio/residential/warm-luxe-bedroom-retreat.webp",
           "alt": "মার্বেল ফিচার ওয়াল ও লেয়ার্ড লাইটিংসহ আধুনিক লিভিং রুম",
           "caption": "সমন্বিত লাইটিং ও কাস্টম ফিচার ওয়ালসহ আধুনিক লিভিং রুমের একটি নমুনা।"
         },

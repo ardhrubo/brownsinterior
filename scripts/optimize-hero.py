@@ -5,12 +5,12 @@ import re
 
 # 1. Hero slides at 960w, 1600w, 2200w with high visual fidelity WebP
 hero_sources = [
-    'office/matrix-event-workspace.jpg',
-    'residential/living-walnut-travertine-hall.jpg',
-    'cover/cover-3.jpeg',
-    'residential/living-dining-wine-chandelier.jpg',
-    'cover/cover-2.jpeg',
+    'office/matrix-event-office.png',
+    'residential/warm-luxe-bedroom-retreat.png',
     'cover/cover-4.jpeg',
+    'residential/cozy-olive-bedroom-retreat.png',
+    'office/matrix-event-reception-office.png',
+    'residential/cozy-space-modern-bedroom.png',
 ]
 hero_output = Path('public/optimized/hero')
 hero_output.mkdir(parents=True, exist_ok=True)

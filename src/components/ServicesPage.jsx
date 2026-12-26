@@ -195,7 +195,7 @@ export default function ServicesPage() {
             <div className="sp-spotlight-visual">
               <div className="sp-visual-card clay">
                 <img
-                  src="/portfolio/residential/living-walnut-travertine-hall.webp"
+                  src="/portfolio/residential/warm-luxe-bedroom-retreat.webp"
                   alt="Turnkey Interior Execution by Brown's Interior"
                   loading="lazy" decoding="async"
                 />

@@ -31,7 +31,7 @@ export default function About({ full = false }) {
           >
             <div className="about-image-wrapper">
               <img
-                src="/portfolio/office/matrix-event-workspace.webp"
+                src="/portfolio/office/matrix-event-office.webp"
                 alt="About Brown's Interior Studio"
                 loading="lazy"
                 decoding="async"

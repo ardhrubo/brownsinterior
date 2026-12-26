@@ -365,7 +365,7 @@ export async function prerenderRoutes(domain) {
       "Read verified reviews from Gulshan, Banani, Dhanmondi, Bashundhara, and UK NRB clients who transformed their homes and offices with Brown's Interiors.",
     bodyHtml: `<h1>Client Reviews &amp; Testimonials</h1>
       <p>Rated 4.9 out of 5 across 250+ handed-over residential apartments, duplex villas, corporate offices, restaurants, and trade exhibition booths across Gulshan, Banani, Dhanmondi, Uttara, Bashundhara R/A, and overseas NRB communities in the UK, USA, Canada, and Middle East.</p>
-      ${renderFigureHtml('/portfolio/residential/living-walnut-travertine-hall.webp', "Completed Gulshan residence handed over by Brown's Interiors")}
+      ${renderFigureHtml('/portfolio/residential/warm-luxe-bedroom-retreat.webp', "Completed Gulshan residence handed over by Brown's Interiors")}
       <h2>Verified Client Stories Across Dhaka &amp; Abroad</h2>
       <p>From 1,200 sq ft family flats in Uttara and Dhanmondi to 7,800 sq ft corporate headquarters in Banani and overnight ICCB trade show pavilions, our clients judge our work on three promises: exact 3D-to-reality finishing, transparent itemized BOQ pricing with zero hidden extras, and punctual handover backed by a 1-year workmanship warranty.</p>
       <ul>${testimonials
